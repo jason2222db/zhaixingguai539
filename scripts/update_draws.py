@@ -5,6 +5,7 @@ import json
 import pathlib
 import sys
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -37,12 +38,22 @@ def month_shift(y, m, offset):
 
 def fetch_month(month):
     url = API + '?' + urllib.parse.urlencode({'month': month, 'pageSize': 80})
-    req = urllib.request.Request(url, headers={'User-Agent': 'Zhaixingguai539-GitHubUpdater/1.0', 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=25) as response:
-        payload = json.load(response)
+    # Use the standard Python HTTP client identification and JSON negotiation.
+    req = urllib.request.Request(url, headers={'Accept': 'application/json'})
+    print(f'讀取官方資料：{month}', flush=True)
+    try:
+        with urllib.request.urlopen(req, timeout=25) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f'官方 API {month}：HTTP {exc.code} {exc.reason}；保留原有資料，不繼續請求') from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f'官方 API {month} 連線失敗：{exc.reason}') from exc
+    if not isinstance(payload, dict) or payload.get('rtCode') not in (0, '0'):
+        raise ValueError(f'官方 API {month} 未回傳成功狀態')
     rows = payload.get('content', {}).get('daily539Res')
     if not isinstance(rows, list):
         raise ValueError(f'官方回傳格式不符合預期：{month}')
+    print(f'官方資料 {month}：取得 {len(rows)} 期', flush=True)
     return rows
 
 

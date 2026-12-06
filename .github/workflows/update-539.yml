@@ -1,4 +1,4 @@
-name: 摘星怪 AI 2.1 雲端同步
+name: 摘星怪 AI 2.2 雲端同步
 on:
   workflow_dispatch:
   schedule:
@@ -26,11 +26,13 @@ jobs:
       - name: 更新及驗證
         env:
           SCHEDULE: ${{ github.event.schedule }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           export AUDIT=0 PREDICT=0 DRAW_OK=0
           if [ "$SCHEDULE" = '35 13 * * *' ] || [ -z "$SCHEDULE" ]; then export AUDIT=1; fi
           if [ "$SCHEDULE" = '0,15,30,45 11 * * 1-6' ] || [ -z "$SCHEDULE" ]; then export PREDICT=1; fi
-          if python scripts/update_draws.py; then export DRAW_OK=1; fi
+          rm -f "$RUNNER_TEMP/539-source.txt"
+          if python scripts/update_draws.py; then export DRAW_OK=1; export DRAW_SOURCE="$(cat "$RUNNER_TEMP/539-source.txt")"; fi
           node scripts/update_ai.mjs
           echo "DRAW_OK=$DRAW_OK" >> "$GITHUB_ENV"
       - name: 提交資料
@@ -38,5 +40,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add draws.json ai_history.json sync_status.json
-          if ! git diff --cached --quiet; then git commit -m 'AI 2.1 雲端同步'; git push; fi
+          if ! git diff --cached --quiet; then git commit -m 'AI 2.2 雲端同步'; git push; fi
           test "$DRAW_OK" = 1

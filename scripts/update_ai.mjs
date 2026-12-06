@@ -25,5 +25,5 @@ if(process.env.AUDIT==='1'){
  const gaps=[];for(let i=1;i<rows.length;i++){const a=rows[i-1].issue,b=rows[i].issue;if(a&&b&&a.length===b.length&&a.slice(0,-6)===b.slice(0,-6)&&Number(b)-Number(a)>1)gaps.push([rows[i-1].date,rows[i].date]);}
  const missing=rows.filter(r=>r.date>=history.startedOn&&!history.records.some(p=>p.target===r.date)).map(r=>r.date);
  const expected=new Date(today+'T12:00:00Z');while(expected.getUTCDay()===0)expected.setUTCDate(expected.getUTCDate()-1);const expectedDate=expected.toISOString().slice(0,10);
- write('sync_status.json',{checkedAt:now.toISOString(),latest:rows.at(-1).date,count:rows.length,officialOK:process.env.DRAW_OK==='1',expectedDate,issueGaps:gaps,missingPredictions:missing,ok:process.env.DRAW_OK==='1'&&rows.at(-1).date>=expectedDate&&!gaps.length&&!missing.length});
+ write('sync_status.json',{checkedAt:now.toISOString(),latest:rows.at(-1).date,count:rows.length,officialOK:process.env.DRAW_SOURCE==='official+history',verifiedOK:process.env.DRAW_OK==='1',source:process.env.DRAW_SOURCE||'failed',expectedDate,issueGaps:gaps,missingPredictions:missing,ok:process.env.DRAW_OK==='1'&&rows.at(-1).date>=expectedDate&&!gaps.length&&!missing.length});
 }

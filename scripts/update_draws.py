@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import os
 import urllib.parse
 import urllib.request
 
@@ -75,7 +76,7 @@ def main():
     by_date = {r['date']: dict(r) for r in existing}
     by_issue = {r['issue']: r['date'] for r in existing if r['issue']}
     now = dt.datetime.now(TZ)
-    months = [month_shift(now.year, now.month, -1), month_shift(now.year, now.month, 0)]
+    months = [month_shift(now.year, now.month, k) for k in range(-2 if os.getenv("AUDIT") == "1" else -1, 1)]
     incoming = []
     for month in months:
         incoming.extend(fetch_month(month))
@@ -102,13 +103,11 @@ def main():
                 old['issue'] = issue  # Only fill when date AND five numbers match official response
                 repairs += 1
         else:
-            if date <= existing[-1]['date']:
-                raise RuntimeError(f'發現缺漏的歷史日期 {date}，停止更新並請人工核對')
             by_date[date] = r
             additions.append(r)
         by_issue[issue] = date
 
-    combined = [by_date[r['date']] for r in existing] + additions
+    combined = sorted(by_date.values(), key=lambda r: r['date'])
     if not all(validate(r) for r in combined):
         raise RuntimeError('更新後驗證失敗，拒絕寫入')
     if not additions and not repairs:

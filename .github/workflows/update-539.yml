@@ -1,42 +1,42 @@
-name: 摘星怪今彩539每日同步
-
+name: 摘星怪 AI 2.1 雲端同步
 on:
   workflow_dispatch:
   schedule:
-    # 台灣時間 20:35–20:55 / 21:00–21:55 / 22:00–22:30，每 5 分鐘
-    # UTC = 台灣時間 - 8 小時
-    - cron: '35,40,45,50,55 12 * * *'
-    - cron: '*/5 13 * * *'
-    - cron: '0,5,10,15,20,25,30 14 * * *'
-
+    - cron: '0,15,30,45 11 * * 1-6'
+    - cron: '31,35,40,45,50,55 12 * * 1-6'
+    - cron: '0,5,10,15,20,25,30 13 * * 1-6'
+    - cron: '35 13 * * *'
 permissions:
   contents: write
-
 concurrency:
   group: zhaixingguai539-update
   cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: 取得儲存庫
-        uses: actions/checkout@v4
-      - name: 安裝 Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 從官方資料驗證並更新 draws.json
-        run: python scripts/update_draws.py
-      - name: 只有資料變更才提交
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 更新及驗證
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if git diff --quiet -- draws.json; then
-            echo '沒有新資料，不提交'
-            exit 0
-          fi
+          export AUDIT=0 PREDICT=0 DRAW_OK=0
+          if [ "$SCHEDULE" = '35 13 * * *' ] || [ -z "$SCHEDULE" ]; then export AUDIT=1; fi
+          if [ "$SCHEDULE" = '0,15,30,45 11 * * 1-6' ] || [ -z "$SCHEDULE" ]; then export PREDICT=1; fi
+          if python scripts/update_draws.py; then export DRAW_OK=1; fi
+          node scripts/update_ai.mjs
+          echo "DRAW_OK=$DRAW_OK" >> "$GITHUB_ENV"
+      - name: 提交資料
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add draws.json
-          git commit -m '自動更新今彩539開獎資料'
-          git push
+          git add draws.json ai_history.json sync_status.json
+          if ! git diff --cached --quiet; then git commit -m 'AI 2.1 雲端同步'; git push; fi
+          test "$DRAW_OK" = 1

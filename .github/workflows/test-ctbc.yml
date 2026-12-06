@@ -1,0 +1,52 @@
+name: 中國信託開獎資料連線測試
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 測試中國信託網頁
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, re, sys
+          from html.parser import HTMLParser
+          url = 'https://lotto.ctbcbank.com/result_all.htm'
+          class VisibleText(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.parts=[]; self.hidden=0
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('script','style'): self.hidden += 1
+              def handle_endtag(self, tag):
+                  if tag in ('script','style'): self.hidden=max(0,self.hidden-1)
+              def handle_data(self, data):
+                  if not self.hidden and data.strip(): self.parts.append(data.strip())
+          try:
+              req = urllib.request.Request(url, headers={'User-Agent':'Zhaixingguai539-connectivity-test/1.0','Accept':'text/html'})
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print('HTTP status:', r.status)
+                  print('Final URL:', r.geturl())
+                  raw=r.read(2_000_001)
+                  if len(raw)>2_000_000: raise ValueError('Response too large')
+                  charset=r.headers.get_content_charset()
+              candidates=[charset, 'utf-8-sig', 'cp950', 'big5']
+              for enc in filter(None,candidates):
+                  try: html=raw.decode(enc); break
+                  except (UnicodeError,LookupError): continue
+              else: raise ValueError('Unable to decode HTML')
+              print('Encoding:',enc,'Bytes:',len(raw))
+              p=VisibleText(); p.feed(html)
+              text=' '.join(p.parts)
+              matches=list(re.finditer(r'今\s*彩\s*5\s*3\s*9',text))
+              if not matches:
+                  print('HTTP reachable, but no visible 今彩539 section.'); sys.exit(2)
+              for m in matches[:5]:
+                  excerpt=text[max(0,m.start()-80):m.end()+800]
+                  print('今彩539 excerpt:',excerpt.replace('\x1b','').replace('::','：：'))
+              print('Connection and section check passed. Date and numbers still require manual verification.')
+          except (urllib.error.URLError, TimeoutError, ValueError) as e:
+              print('Connection test failed:',e); sys.exit(1)
+          PY

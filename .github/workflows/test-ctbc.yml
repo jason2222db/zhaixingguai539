@@ -1,4 +1,4 @@
-name: 中國信託開獎資料解析測試
+name: 中國信託開獎資料解析測試 V2
 on:
   workflow_dispatch:
 permissions:
@@ -42,18 +42,27 @@ jobs:
               p=VisibleText(); p.feed(html)
               text=' '.join(p.parts)
               import datetime as dt, json, pathlib
-              pattern = r'今\s*彩\s*5\s*3\s*9\s*本期中獎號碼\s*遊\s*戲\s*今\s*彩\s*5\s*3\s*9\s*期\s*別\s*(\d{9})\s*開獎日期\s*民國\s*(\d{3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日.{0,180}?本期中獎號碼\s*依大小順序排列\s*[:：]\s*((?:\d{2}\s+){4}\d{2})(?!\d)'
-              found = set()
-              for m in re.finditer(pattern, text):
-                  issue,y,mo,d,balls=m.groups()
+              import unicodedata
+              compact=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+              # Restrict matching to the Daily539 game header, not other games or prize tables.
+              header=r'今彩539本期中獎號碼遊戲今彩539期別(\d{9})開獎日期民國(\d{3})年(\d{1,2})月(\d{1,2})日'
+              pattern=header+r'.{0,180}?本期中獎號碼依大小順序排列:?(\d{10})(?!\d)依開出順序排列:?(\d{10})(?!\d)'
+              found=set()
+              for m in re.finditer(pattern,compact):
+                  issue,y,mo,d,balls,order=m.groups()
                   date=dt.date(int(y)+1911,int(mo),int(d))
-                  nums=tuple(map(int,balls.split()))
-                  if len(set(nums))!=5 or not all(1<=n<=39 for n in nums) or tuple(sorted(nums))!=nums:
-                      raise ValueError('Invalid numbers')
+                  nums=tuple(int(balls[i:i+2]) for i in range(0,10,2))
+                  drawn=tuple(int(order[i:i+2]) for i in range(0,10,2))
+                  if len(set(nums))!=5 or not all(1<=n<=39 for n in nums) or tuple(sorted(nums))!=nums or tuple(sorted(drawn))!=nums:
+                      raise ValueError('Invalid or inconsistent numbers')
                   if int(issue[:3])!=int(y) or date>dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date():
                       raise ValueError('Invalid date or issue')
                   found.add((date.isoformat(),issue,nums))
-              if len(found)!=1: raise ValueError(f'Expected one unique Daily539 result, got {len(found)}')
+              if len(found)!=1:
+                  print('Matching headers:',len(list(re.finditer(header,compact))))
+                  for m in list(re.finditer(r'今彩539本期中獎號碼',compact))[:3]:
+                      print('Diagnostic section:',repr(compact[m.start():m.start()+350]))
+                  raise ValueError(f'Expected one unique Daily539 result, got {len(found)}')
               date,issue,nums=found.pop()
               print('PARSED:',date,issue,' '.join(f'{n:02d}' for n in nums))
               rows=json.loads(pathlib.Path('draws.json').read_text(encoding='utf-8-sig'))

@@ -1,4 +1,4 @@
-name: 中國信託開獎資料連線測試
+name: 中國信託開獎資料解析測試
 on:
   workflow_dispatch:
 permissions:
@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
       - name: 測試中國信託網頁
         shell: bash
         run: |
@@ -40,13 +41,31 @@ jobs:
               print('Encoding:',enc,'Bytes:',len(raw))
               p=VisibleText(); p.feed(html)
               text=' '.join(p.parts)
-              matches=list(re.finditer(r'今\s*彩\s*5\s*3\s*9',text))
-              if not matches:
-                  print('HTTP reachable, but no visible 今彩539 section.'); sys.exit(2)
-              for m in matches[:5]:
-                  excerpt=text[max(0,m.start()-80):m.end()+800]
-                  print('今彩539 excerpt:',excerpt.replace('\x1b','').replace('::','：：'))
-              print('Connection and section check passed. Date and numbers still require manual verification.')
+              import datetime as dt, json, pathlib
+              pattern = r'今\s*彩\s*5\s*3\s*9\s*本期中獎號碼\s*遊\s*戲\s*今\s*彩\s*5\s*3\s*9\s*期\s*別\s*(\d{9})\s*開獎日期\s*民國\s*(\d{3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日.{0,180}?本期中獎號碼\s*依大小順序排列\s*[:：]\s*((?:\d{2}\s+){4}\d{2})(?!\d)'
+              found = set()
+              for m in re.finditer(pattern, text):
+                  issue,y,mo,d,balls=m.groups()
+                  date=dt.date(int(y)+1911,int(mo),int(d))
+                  nums=tuple(map(int,balls.split()))
+                  if len(set(nums))!=5 or not all(1<=n<=39 for n in nums) or tuple(sorted(nums))!=nums:
+                      raise ValueError('Invalid numbers')
+                  if int(issue[:3])!=int(y) or date>dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date():
+                      raise ValueError('Invalid date or issue')
+                  found.add((date.isoformat(),issue,nums))
+              if len(found)!=1: raise ValueError(f'Expected one unique Daily539 result, got {len(found)}')
+              date,issue,nums=found.pop()
+              print('PARSED:',date,issue,' '.join(f'{n:02d}' for n in nums))
+              rows=json.loads(pathlib.Path('draws.json').read_text(encoding='utf-8-sig'))
+              latest=max(rows,key=lambda x:x['date'])
+              print('Repository latest:',latest['date'],latest.get('issue'))
+              same=[r for r in rows if r['date']==date or r.get('issue')==issue]
+              if same and any(r['date']!=date or sorted(r['nums'])!=list(nums) or r.get('issue') not in ('',issue) for r in same):
+                  raise ValueError('Conflict with existing history')
+              if not same and latest.get('issue') and issue[:3]==latest['issue'][:3]:
+                  gap=int(issue)-int(latest['issue'])-1
+                  print('Missing intervening issues:',gap)
+              print('Read-only test; no files modified.')
           except (urllib.error.URLError, TimeoutError, ValueError) as e:
               print('Connection test failed:',e); sys.exit(1)
           PY

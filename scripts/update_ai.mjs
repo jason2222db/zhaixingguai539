@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {scorePick,settle} from './score_model.mjs';
 import {aiPick,scan,signals,forecast,getModel,dateAt} from './forecast.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const write=(p,v)=>{fs.writeFileSync(p+'.tmp',JSON.stringify(v,null,2)+'\n');fs.renameSync(p+'.tmp',p)};
@@ -6,6 +7,7 @@ const rows=read('draws.json'), history=read('ai_history.json');
 const now=new Date(), tw=new Date(+now+8*3600000).toISOString(), today=tw.slice(0,10), time=tw.slice(11,16);
 const p=aiPick(rows), lookup=new Map(rows.map(r=>[r.date,r.nums]));
 if(process.env.PREDICT==='1' && process.env.DRAW_OK==='1' && p.target===today && time>='19:00' && time<'20:00' && !lookup.has(today) && !history.records.some(r=>r.target===today)){
+ const scored=scorePick(rows);
  const snapshots={};
  for(const [kind,max] of [['add',100],['double',10],['cycle',100]]){
   const rules=scan(rows,kind,max).filter(r=>r.d>=10&&r.p>=.15).sort((a,b)=>b.p-a.p||b.d-a.d);
@@ -17,9 +19,9 @@ if(process.env.PREDICT==='1' && process.env.DRAW_OK==='1' && p.target===today &&
  const cr=rows.slice(-626), prior=cr.slice(0,-1), baseline=Array.from({length:40},(_,n)=>prior.filter(r=>r.nums.includes(n)).length/prior.length), events=[];
  for(let lag=1;lag<=10;lag++)for(const a of cr.at(-lag).nums){let d=0,c=Array(40).fill(0);for(let i=0;i+lag<prior.length;i++)if(prior[i].nums.includes(a)){d++;for(const n of prior[i+lag].nums)c[n]++;}if(d>=20)events.push({d,c});}
  snapshots.chase=Array.from({length:39},(_,i)=>i+1).filter(n=>events.some(e=>e.c[n]/e.d>=.15)).map(n=>({n,s:events.reduce((s,e)=>s+(e.c[n]+30*baseline[n])/(e.d+30)-baseline[n],0)/events.length})).sort((a,b)=>b.s-a.s||a.n-b.n).slice(0,5).map(r=>r.n);
- const saved=new Date(), st=new Date(+saved+8*3600000).toISOString();if(st.slice(0,10)===today&&st.slice(11,16)<'20:00')history.records.push({...p,savedAt:saved.toISOString(),model:'AI2-default',snapshots});
+ const saved=new Date(), st=new Date(+saved+8*3600000).toISOString();if(st.slice(0,10)===today&&st.slice(11,16)<'20:00')history.records.push({...scored,savedAt:saved.toISOString(),model:'AI2.3-score',snapshots});
 }
-for(const r of history.records){const a=lookup.get(r.target);if(a){r.actual=a;r.hits=r.chosen.filter(n=>a.includes(n)).length;}}
+for(const r of history.records){const a=lookup.get(r.target);if(a){r.actual=a;Object.assign(r,settle(r.chosen,a,r.car));}}
 history.records.sort((a,b)=>a.target.localeCompare(b.target));write('ai_history.json',history);
 if(process.env.AUDIT==='1'){
  const gaps=[];for(let i=1;i<rows.length;i++){const a=rows[i-1].issue,b=rows[i].issue;if(a&&b&&a.length===b.length&&a.slice(0,-6)===b.slice(0,-6)&&Number(b)-Number(a)>1)gaps.push([rows[i-1].date,rows[i].date]);}

@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-06T16:28:23.890Z",
+  "checkedAt": "2026-12-07T14:42:26.575Z",
   "latest": "2026-12-05",
   "count": 6038,
   "officialOK": false,
-  "verifiedOK": true,
-  "source": "verified-history",
+  "verifiedOK": false,
+  "source": "failed",
   "expectedDate": "2026-12-07",
   "issueGaps": [],
   "missingPredictions": [],

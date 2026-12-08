@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safely append validated official Daily539 draws to existing draws.json."""
+"""Safely append validated Pilio Daily539 draws to existing draws.json."""
 import datetime as dt
 import json
 import pathlib
@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PATH = ROOT / 'draws.json'
-API = 'https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result'
+API = 'https://www.pilio.idv.tw/lto539/list.asp'
 TZ = dt.timezone(dt.timedelta(hours=8))
 
 
@@ -32,48 +32,46 @@ def validate(row):
             and isinstance(issue, str) and (issue == '' or (issue.isdigit() and len(issue) in (8, 9))))
 
 
-def month_shift(y, m, offset):
-    n = y * 12 + (m - 1) + offset
-    return f'{n // 12:04d}-{n % 12 + 1:02d}'
+def fetch_history():
+    from html.parser import HTMLParser
+    import re
+    class Cells(HTMLParser):
+        def __init__(self): super().__init__(); self.rows=[]; self.row=None; self.cell=None
+        def handle_starttag(self, tag, attrs):
+            if tag=='tr': self.row=[]
+            elif tag=='td' and self.row is not None: self.cell=[]
+        def handle_data(self, data):
+            if self.cell is not None: self.cell.append(data)
+        def handle_endtag(self, tag):
+            if tag=='td' and self.cell is not None:
+                if self.row is not None: self.row.append(' '.join(self.cell))
+                self.cell=None
+            elif tag=='tr' and self.row is not None: self.rows.append(self.row); self.row=None; self.cell=None
+    req=urllib.request.Request(API,headers={'User-Agent':'Zhaixingguai539/2.4','Accept':'text/html'})
+    with urllib.request.urlopen(req,timeout=25) as response:
+        raw=response.read(2000001); charset=response.headers.get_content_charset()
+    if len(raw)>2000000: raise ValueError('Page too large')
+    for enc in [charset,'utf-8-sig','cp950','big5']:
+        if not enc: continue
+        try: html=raw.decode(enc); break
+        except (UnicodeError,LookupError): continue
+    else: raise ValueError('Cannot decode Pilio')
+    return parse_history(html,Cells,re)
 
-
-def fetch_month(month):
-    url = API + '?' + urllib.parse.urlencode({'month': month, 'pageSize': 80})
-    # Use the standard Python HTTP client identification and JSON negotiation.
-    req = urllib.request.Request(url, headers={'Accept': 'application/json'})
-    print(f'讀取官方資料：{month}', flush=True)
-    try:
-        with urllib.request.urlopen(req, timeout=25) as response:
-            payload = json.load(response)
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f'官方 API {month}：HTTP {exc.code} {exc.reason}；保留原有資料，不繼續請求') from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f'官方 API {month} 連線失敗：{exc.reason}') from exc
-    if not isinstance(payload, dict) or payload.get('rtCode') not in (0, '0'):
-        raise ValueError(f'官方 API {month} 未回傳成功狀態')
-    rows = payload.get('content', {}).get('daily539Res')
-    if not isinstance(rows, list):
-        raise ValueError(f'官方回傳格式不符合預期：{month}')
-    print(f'官方資料 {month}：取得 {len(rows)} 期', flush=True)
-    return rows
-
-
-def parse(item):
-    if not isinstance(item, dict):
-        return None
-    date = str(item.get('lotteryDate', ''))[:10]
-    issue = str(item.get('period', ''))
-    raw = item.get('drawNumberAppear')
-    if not isinstance(raw, list):
-        return None
-    try:
-        if any(type(n) is not int and not (isinstance(n,str) and n.isdigit()) for n in raw): return None
-        nums = sorted(int(n) for n in raw)
-    except (TypeError, ValueError):
-        return None
-    row = {'date': date, 'issue': issue, 'nums': nums}
-    return row if validate(row) and row['issue'] != '' else None
-
+def parse_history(html,Cells,re):
+    p=Cells(); p.feed(html); out={}
+    for row in p.rows:
+        for a,b in zip(row,row[1:]):
+            m=re.fullmatch(r'\s*(\d{1,2})/(\d{1,2})\s*(\d{2})\s*\([一二三四五六日]\)\s*',a)
+            if not m: continue
+            if not re.fullmatch(r'\s*\d{1,2}(?:\s*[,，]\s*\d{1,2}){4}\s*',b): continue
+            month,day,year=map(int,m.groups()); date=dt.date(2000+year,month,day).isoformat(); nums=sorted(map(int,re.findall(r'\d+',b)))
+            item={'date':date,'issue':'','nums':nums}
+            if not validate(item): raise ValueError('Invalid Pilio row '+date)
+            if date in out and out[date]!=item: raise ValueError('Conflicting Pilio row '+date)
+            out[date]=item
+    if not out: raise ValueError('No Pilio history rows found')
+    return out
 
 def expected(now):
     d=now.date()
@@ -105,22 +103,22 @@ def main():
     dates=[r['date'] for r in existing]; issues=[r['issue'] for r in existing if r['issue']]
     if dates!=sorted(set(dates)) or len(issues)!=len(set(issues)): raise ValueError('Duplicate or unordered history')
     now=dt.datetime.now(TZ); target=expected(now)
-    # Fetch official months from the last saved draw through the expected draw.
-    start=dt.date.fromisoformat(dates[-1]); end=dt.date.fromisoformat(target)
-    months=(end.year-start.year)*12+end.month-start.month
-    incoming=[]
-    for offset in range(max(0,months)+1):
-        month=month_shift(start.year,start.month,offset)
-        parsed=[parse(r) for r in fetch_month(month)]
-        if any(r is None or r['date'][:7]!=month for r in parsed): raise ValueError('Invalid official response '+month)
-        incoming.extend(parsed)
-    if not incoming or max(r['date'] for r in incoming)<target: raise ValueError('Official draw not yet available: '+target)
-    combined=merge(existing,incoming)
-    if combined[-1]['date']<target: raise ValueError('Missing official draw '+target)
-    source='official'
+    found=fetch_history()
+    if max(found)<target: raise ValueError('Pilio draw not yet available: '+target)
+    # Verify overlap and require every scheduled draw since last saved date.
+    overlap=[r for r in existing if r['date'] in found]
+    if not overlap or any(sorted(r['nums'])!=found[r['date']]['nums'] for r in overlap): raise ValueError('Pilio overlap missing or conflicting')
+    combined=list(existing); day=dt.date.fromisoformat(dates[-1]); end=dt.date.fromisoformat(max(found))
+    while day<end:
+        day+=dt.timedelta(days=1)
+        if day.weekday()==6 and day.isoformat() not in found: continue
+        if day.isoformat() not in found: raise ValueError('Missing draw '+day.isoformat())
+        # Pilio does not publish issue numbers on this page; leave blank, never invent.
+        combined.append(found[day.isoformat()])
+    source='pilio'
     if combined!=existing:
         temp=PATH.with_suffix('.json.tmp'); temp.write_text(json.dumps(combined,ensure_ascii=False,separators=(',',':')),encoding='utf-8'); temp.replace(PATH)
-    print('Official observed at:',dt.datetime.now(TZ).isoformat(),flush=True)
+    print('Pilio observed at:',dt.datetime.now(TZ).isoformat(),flush=True)
     print('Verified source:',source,'Added:',len(combined)-len(existing),'Latest:',combined[-1]['date'])
     pathlib.Path(os.environ.get('RUNNER_TEMP','/tmp'),'539-source.txt').write_text(source)
 

@@ -8,7 +8,7 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
-from cross_sources import gemini_latest, parse_history, compare
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PATH = ROOT / 'draws.json'
@@ -67,22 +67,13 @@ def parse(item):
     if not isinstance(raw, list):
         return None
     try:
+        if any(type(n) is not int and not (isinstance(n,str) and n.isdigit()) for n in raw): return None
         nums = sorted(int(n) for n in raw)
     except (TypeError, ValueError):
         return None
     row = {'date': date, 'issue': issue, 'nums': nums}
     return row if validate(row) and row['issue'] != '' else None
 
-
-# These five rows were checked against the user's official API screenshot and cross-site log.
-VERIFIED = {f'2026-12-{i:02}': {'date':f'2026-12-{i:02}', 'issue':str(115000289+i), 'nums':n} for i,n in enumerate([[12,13,16,28,35],[17,19,30,38,39],[20,22,27,33,39],[8,9,26,32,38],[1,17,18,22,39]],1)}
-
-def history_rows():
-    req=urllib.request.Request('https://miao-cai.com/jcai-539/history',headers={'User-Agent':'Zhaixingguai539-validation/1.0','Accept':'text/html'})
-    with urllib.request.urlopen(req,timeout=30) as r:
-        raw=r.read(4_000_001); enc=r.headers.get_content_charset() or 'utf-8'
-    if len(raw)>4_000_000: raise ValueError('History page too large')
-    return parse_history(raw.decode(enc))
 
 def expected(now):
     d=now.date()
@@ -114,41 +105,22 @@ def main():
     dates=[r['date'] for r in existing]; issues=[r['issue'] for r in existing if r['issue']]
     if dates!=sorted(set(dates)) or len(issues)!=len(set(issues)): raise ValueError('Duplicate or unordered history')
     now=dt.datetime.now(TZ); target=expected(now)
-    # Fetch second source first. If it has no new draw, avoid spending AI quota.
-    history=history_rows(); latest=max(history)
-    if latest<target: raise ValueError('Second source not yet updated: '+latest+' expected '+target)
-    for d,item in history.items():
-        if d in VERIFIED and (item['issue']!=VERIFIED[d]['issue'] or item['numbers']!=VERIFIED[d]['nums']): raise ValueError('Historical verification conflict '+d)
-    # Check overlap with local data before accepting any additions.
-    local={r['date']:r for r in existing}
-    for d,item in history.items():
-        if d in local and (sorted(local[d]['nums'])!=item['numbers'] or local[d]['issue'] not in ('',item['issue'])): raise ValueError('Second source conflicts with local '+d)
-    incoming=list(VERIFIED.values()); source='verified-history'
-    if latest>dates[-1] and latest not in VERIFIED:
-        try:
-            official=[]
-            for month in sorted({d[:7] for d in history if d>dates[-1]}):
-                official.extend(fetch_month(month))
-        except RuntimeError as exc:
-            print('Official unavailable:',exc)
-            item=gemini_latest(); compare(item,history)
-            incoming.append({'date':item['date'],'issue':item['issue'],'nums':item['numbers']}); source='ctbc-gemini+history'
-        else:
-            parsed=[parse(r) for r in official]
-            if not parsed or any(r is None for r in parsed): raise ValueError('Invalid official response')
-            for r in parsed:
-                d=r['date']
-                if d in history:
-                    item=history[d]
-                    if r['issue']!=item['issue'] or r['nums']!=item['numbers']: raise ValueError('Official vs history mismatch '+d)
-                    incoming.append(r)
-            if not any(r['date']==latest for r in incoming): raise ValueError('Official latest not cross-verified')
-            source='official+history'
-    elif latest<=dates[-1]: source='existing+history'
+    # Fetch official months from the last saved draw through the expected draw.
+    start=dt.date.fromisoformat(dates[-1]); end=dt.date.fromisoformat(target)
+    months=(end.year-start.year)*12+end.month-start.month
+    incoming=[]
+    for offset in range(max(0,months)+1):
+        month=month_shift(start.year,start.month,offset)
+        parsed=[parse(r) for r in fetch_month(month)]
+        if any(r is None or r['date'][:7]!=month for r in parsed): raise ValueError('Invalid official response '+month)
+        incoming.extend(parsed)
+    if not incoming or max(r['date'] for r in incoming)<target: raise ValueError('Official draw not yet available: '+target)
     combined=merge(existing,incoming)
-    if combined[-1]['date']<target or combined[-1]['date']<latest: raise ValueError('Still missing verified draws')
+    if combined[-1]['date']<target: raise ValueError('Missing official draw '+target)
+    source='official'
     if combined!=existing:
         temp=PATH.with_suffix('.json.tmp'); temp.write_text(json.dumps(combined,ensure_ascii=False,separators=(',',':')),encoding='utf-8'); temp.replace(PATH)
+    print('Official observed at:',dt.datetime.now(TZ).isoformat(),flush=True)
     print('Verified source:',source,'Added:',len(combined)-len(existing),'Latest:',combined[-1]['date'])
     pathlib.Path(os.environ.get('RUNNER_TEMP','/tmp'),'539-source.txt').write_text(source)
 

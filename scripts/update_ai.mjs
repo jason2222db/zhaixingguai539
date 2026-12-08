@@ -23,9 +23,10 @@ if(process.env.PREDICT==='1' && process.env.DRAW_OK==='1' && p.target===today &&
 }
 for(const r of history.records){const a=lookup.get(r.target);if(a){r.actual=a;Object.assign(r,settle(r.chosen,a,r.car));}}
 history.records.sort((a,b)=>a.target.localeCompare(b.target));write('ai_history.json',history);
-if(process.env.AUDIT==='1'){
+{
  const gaps=[];for(let i=1;i<rows.length;i++){const a=rows[i-1].issue,b=rows[i].issue;if(a&&b&&a.length===b.length&&a.slice(0,-6)===b.slice(0,-6)&&Number(b)-Number(a)>1)gaps.push([rows[i-1].date,rows[i].date]);}
  const missing=rows.filter(r=>r.date>=history.startedOn&&!history.records.some(p=>p.target===r.date)).map(r=>r.date);
- const expected=new Date(today+'T12:00:00Z');while(expected.getUTCDay()===0)expected.setUTCDate(expected.getUTCDate()-1);const expectedDate=expected.toISOString().slice(0,10);
- write('sync_status.json',{checkedAt:now.toISOString(),latest:rows.at(-1).date,count:rows.length,officialOK:process.env.DRAW_SOURCE==='official+history',verifiedOK:process.env.DRAW_OK==='1',source:process.env.DRAW_SOURCE||'failed',expectedDate,issueGaps:gaps,missingPredictions:missing,ok:process.env.DRAW_OK==='1'&&rows.at(-1).date>=expectedDate&&!gaps.length&&!missing.length});
+ const expected=new Date(today+'T12:00:00Z');if(time<'20:31')expected.setUTCDate(expected.getUTCDate()-1);while(expected.getUTCDay()===0)expected.setUTCDate(expected.getUTCDate()-1);const expectedDate=expected.toISOString().slice(0,10);
+ const previous=read('sync_status.json');const observed=previous.officialObserved||{};if(process.env.DRAW_OK==='1'&&!observed[rows.at(-1).date])observed[rows.at(-1).date]=now.toISOString();
+ write('sync_status.json',{checkedAt:now.toISOString(),auditAt:process.env.AUDIT==='1'?now.toISOString():previous.auditAt||null,officialObserved:observed,latest:rows.at(-1).date,count:rows.length,officialOK:process.env.DRAW_SOURCE==='official',verifiedOK:process.env.DRAW_OK==='1',source:process.env.DRAW_SOURCE||'failed',expectedDate,issueGaps:gaps,missingPredictions:missing,ok:process.env.DRAW_OK==='1'&&rows.at(-1).date>=expectedDate&&!gaps.length&&!missing.length});
 }

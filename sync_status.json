@@ -1,15 +1,16 @@
 {
-  "checkedAt": "2026-12-08T11:55:36.683Z",
+  "checkedAt": "2026-12-08T13:46:38.530Z",
   "auditAt": "2026-12-08T08:09:58.167Z",
   "officialObserved": {
-    "2026-12-07": "2026-12-08T08:09:58.167Z"
+    "2026-12-07": "2026-12-08T08:09:58.167Z",
+    "2026-12-08": "2026-12-08T13:46:38.530Z"
   },
-  "latest": "2026-12-07",
-  "count": 6039,
+  "latest": "2026-12-08",
+  "count": 6040,
   "officialOK": false,
   "verifiedOK": true,
   "source": "pilio",
-  "expectedDate": "2026-12-07",
+  "expectedDate": "2026-12-08",
   "issueGaps": [],
   "missingPredictions": [],
   "ok": true

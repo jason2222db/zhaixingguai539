@@ -1,4 +1,4 @@
-name: 摘星怪 AI 2.3 雲端同步
+name: 摘星怪 AI 2.4 雲端同步
 on:
   workflow_dispatch:
   schedule:
@@ -39,5 +39,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add draws.json ai_history.json sync_status.json
-          if ! git diff --cached --quiet; then git commit -m 'AI 2.3 雲端同步'; git push; fi
+          if ! git diff --cached --quiet; then git commit -m 'AI 2.4 雲端同步'; git push; fi
           test "$DRAW_OK" = 1

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T05:57:01.718Z",
+  "checkedAt": "2026-12-15T09:16:14.538Z",
   "auditAt": "2026-12-14T15:28:45.987Z",
   "officialObserved": {
     "2026-12-07": "2026-12-08T08:09:58.167Z",
@@ -13,8 +13,8 @@
   "latest": "2026-12-14",
   "count": 6045,
   "officialOK": false,
-  "verifiedOK": false,
-  "source": "failed",
+  "verifiedOK": true,
+  "source": "pilio",
   "expectedDate": "2026-12-14",
   "issueGaps": [],
   "missingPredictions": [

@@ -36,8 +36,8 @@ const settled=a=>(a||[]).filter(r=>Number.isInteger(r.hits)&&validNums(r.actual)
 const sum=a=>settled(a).reduce((s,r)=>s+r.score,0);
 const ball=n=>{const s=document.createElement('span');s.textContent=fmt(n);return s;};
 function render(){
- const today=new Date(Date.now()+28800000).toISOString().slice(0,10),p=fresh?.find(r=>r.target===today);
- el('super-meta').textContent=p?p.target+'｜雲端已保存'+(stale?'（保留上次同步）':''):today+'｜'+(fresh?'尚未建立正式預測':'等待雲端同步');
+ const target=data.length?Z2.dateAt(data,1):new Date(Date.now()+28800000).toISOString().slice(0,10),p=fresh?.find(r=>r.target===target);
+ el('super-meta').textContent=p?p.target+'｜雲端已保存'+(stale?'（保留上次同步）':''):target+'｜'+(fresh?'等待雲端建立正式預測':'等待雲端同步');
  el('super-balls').replaceChildren(...(p?.chosen||[]).map(ball));
  el('super-car').replaceChildren();
  if(validCar(p?.car)){const group=document.createElement('span');group.className='zsummary-balls';group.append(ball(p.car.number));const t=document.createElement('span');t.textContent=p.car.play?'參加':'不參加';t.className=p.car.play?'super-play':'super-skip';el('super-car').append('坐車 ',group,t);}
@@ -121,7 +121,7 @@ function refreshSummaries(){
  el('home-gap-meta').textContent='截至 '+summaryLast+'｜遺漏最久前五名';
  el('home-gap-balls').replaceChildren(...gaps.map(({n,gap})=>{const item=document.createElement('div');item.className='gap-summary-item';const label=document.createElement('small');label.textContent=gap+'期';item.append(ball(n),label);return item;}));
 }
-const previousUpdate=updateStats;updateStats=function(){previousUpdate();refreshSummaries();};
+const previousUpdate=updateStats;updateStats=function(){previousUpdate();refreshSummaries();render();};
 refreshSummaries();render();sync();setInterval(sync,60000);setInterval(refreshTailSummary,60000);
 window.addEventListener('hashchange',refreshSummaries);
 window.addEventListener('pageshow',sync);

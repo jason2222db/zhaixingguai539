@@ -126,3 +126,98 @@ refreshSummaries();render();sync();setInterval(sync,60000);setInterval(refreshTa
 window.addEventListener('hashchange',refreshSummaries);
 window.addEventListener('pageshow',sync);
 })();
+
+/* Number sheet: chronological, read-only view of the existing synchronized draws. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const panel=document.createElement('section');panel.className='panel';panel.dataset.zpage='numbersheet';panel.id='number-sheet';
+panel.innerHTML=`<div class="ns-tools"><h2>🗒️ 號碼單</h2><div class="ns-controls"><label>起始月份 <input id="ns-start" type="month" min="2007-01"></label><label>統計月數 <select id="ns-months"><option value="1">1個月</option><option value="3" selected>3個月</option><option value="6">6個月</option><option value="12">12個月</option></select></label><button id="ns-print" type="button">🖨️ 列印號碼單</button></div><p id="ns-status" aria-live="polite"></p><p class="ns-note">依開獎日期由舊到新排列，未開獎日期保留空格。未來日期依週一至週六推算。</p></div><div id="ns-content"></div>`;
+$('zbackBottom').before(panel);
+const css=document.createElement('style');css.textContent=`
+html[data-zview=numbersheet] [data-zpage=numbersheet]{display:block!important}
+.history-entry{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#number-sheet{min-width:0;max-width:100%;background:#fff;padding:clamp(8px,2vw,18px)}
+#number-sheet h2{font-size:clamp(23px,6vw,32px);margin:0 0 12px}
+.ns-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#number-sheet .ns-controls label{margin:0;font-size:14px;font-weight:700;flex-wrap:wrap}
+#number-sheet .ns-controls input,#number-sheet .ns-controls select,#number-sheet .ns-controls button{font-size:15px;max-width:100%;min-width:0;padding:7px 9px;color:#1766a5;background:white;border:1px solid #a9c7e8;border-radius:8px}
+#ns-status,.ns-note{font-size:13px;color:#596b7c;margin:8px 0}
+.ns-sheet{margin:14px 0 22px;break-inside:avoid}
+.ns-sheet-title{font-size:15px;font-weight:800;text-align:center;margin:0 0 8px;color:#17283b}
+.ns-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+#number-sheet table.ns-table{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse;border:1.5px solid #111!important;background:white!important;color:#111!important;font-variant-numeric:tabular-nums;font-size:clamp(11px,1.4vw,16px)!important}
+#number-sheet .ns-table th,#number-sheet .ns-table td{border:1px solid #222!important;padding:3px 0!important;text-align:center!important;white-space:nowrap;line-height:1.25;font-size:inherit!important;background:white;color:#111!important}
+#number-sheet .ns-table thead th{font-weight:800;background:#f2f2f2!important}
+#number-sheet .ns-table thead .ns-main-title{font-size:1.13em!important;letter-spacing:.02em}
+#number-sheet .ns-table .ns-month-start td{border-top:2px solid #111!important}
+#number-sheet .ns-table td:nth-child(n+4){font-weight:800}
+#number-sheet .ns-table tr.ns-future td{color:#626262!important}
+#number-sheet .ns-table tbody tr{height:25px}
+@media(max-width:650px){.ns-columns{grid-template-columns:1fr;gap:12px}#number-sheet table.ns-table{font-size:clamp(14px,4.5vw,19px)!important}#number-sheet .ns-table tbody tr{height:26px}}
+@page ns-print-page{size:A4 portrait;margin:10mm}
+@media print{
+ html[data-zview=numbersheet],html[data-zview=numbersheet] body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important}
+ html[data-zview=numbersheet] body>header,html[data-zview=numbersheet] main>*:not(#number-sheet),html[data-zview=numbersheet] .ns-tools{display:none!important}
+ html[data-zview=numbersheet] main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #number-sheet{page:ns-print-page;padding:0!important;margin:0!important;box-shadow:none!important;border:none!important}
+ .ns-sheet{break-after:page;break-inside:avoid;margin:0!important}
+ .ns-sheet:last-child{break-after:auto}
+ .ns-columns{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3mm!important}
+ #number-sheet table.ns-table{font-size:10pt!important}
+ #number-sheet .ns-table th,#number-sheet .ns-table td{padding:1.5mm 0!important}
+ #number-sheet .ns-table tbody tr{height:auto!important}
+ .ns-sheet-title{font-size:12pt}
+}
+`;document.head.append(css);
+const taiwanDate=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+function monthShift(month,offset){const d=new Date(month+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+offset);return d.toISOString().slice(0,7);}
+function numberSheetRows(rows,start,months,today){
+ const begin=start+'-01',end=monthShift(start,months)+'-01';
+ const existing=rows.filter(r=>r.date>=begin&&r.date<end).map(r=>({date:r.date,nums:r.nums.slice().sort((a,b)=>a-b)}));
+ const latest=rows.at(-1)?.date||'',futureStart=latest>=today?latest:today;
+ const d=new Date(begin+'T12:00:00Z');
+ while(d.toISOString().slice(0,10)<end){const date=d.toISOString().slice(0,10);if(date>=futureStart&&date>latest&&d.getUTCDay()!==0)existing.push({date,nums:[]});d.setUTCDate(d.getUTCDate()+1);}
+ return existing.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function cell(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+function makeTable(rows){
+ const table=document.createElement('table');table.className='ns-table';
+ const cols=document.createElement('colgroup');for(const w of [10,10,10,14,14,14,14,14]){const c=document.createElement('col');c.style.width=w+'%';cols.append(c);}table.append(cols);
+ const thead=document.createElement('thead'),h1=document.createElement('tr'),h2=document.createElement('tr');
+ const date=cell('th','日期');date.colSpan=2;const day=cell('th','星');const title=cell('th','今彩 5/39');title.colSpan=5;title.rowSpan=2;title.className='ns-main-title';h1.append(date,day,title);h2.append(cell('th','月'),cell('th','日'),cell('th','期'));thead.append(h1,h2);table.append(thead);
+ const body=document.createElement('tbody');let prev='';
+ for(const r of rows){
+ const tr=document.createElement('tr'),month=r.date.slice(0,7),changed=month!==prev;
+ if(changed)tr.classList.add('ns-month-start');if(!r.nums.length)tr.classList.add('ns-future');
+ tr.title=r.date+(r.nums.length?'':'（尚未開獎）');
+ tr.append(cell('td',changed?Number(r.date.slice(5,7)):''),cell('td',Number(r.date.slice(8,10))),cell('td','日一二三四五六'[new Date(r.date+'T12:00:00Z').getUTCDay()]));
+ for(let i=0;i<5;i++)tr.append(cell('td',r.nums[i]==null?'':String(r.nums[i]).padStart(2,'0')));
+ body.append(tr);prev=month;
+ }
+ table.append(body);return table;
+}
+const start=$('ns-start'),months=$('ns-months');
+start.value=monthShift(taiwanDate().slice(0,7),-2);start.max=monthShift(taiwanDate().slice(0,7),12);
+function renderNumberSheet(){
+ if(document.documentElement.dataset.zview!=='numbersheet')return;
+ const val=start.value,n=Number(months.value),out=$('ns-content');
+ if(!/^\d{4}-\d{2}$/.test(val)||!start.checkValidity()||![1,3,6,12].includes(n)){$('ns-status').textContent='請選擇有效月份。';out.replaceChildren();return;}
+ const today=taiwanDate(),rows=numberSheetRows(data,val,n,today);
+ const end=monthShift(val,n-1);$('ns-status').textContent=val+' ～ '+end+'｜已開獎 '+rows.filter(r=>r.nums.length).length+' 期｜資料截至 '+(data.at(-1)?.date||'尚無資料');
+ out.replaceChildren();
+ if(!rows.length){out.textContent='此區間尚無開獎資料。';return;}
+ // Each page contains at most three months, distributed across three tables.
+ for(let i=0;i<n;i+=3){const a=monthShift(val,i),b=monthShift(val,Math.min(n,i+3)),group=rows.filter(r=>r.date>=a+'-01'&&r.date<b+'-01');if(!group.length)continue;
+ const sheet=document.createElement('section');sheet.className='ns-sheet';
+ const title=document.createElement('h3');title.className='ns-sheet-title';title.textContent='摘星怪｜今彩539 號碼單　'+a+' ～ '+monthShift(b,-1);
+ const grid=document.createElement('div');grid.className='ns-columns';const per=Math.ceil(group.length/3);
+ for(let offset=0;offset<group.length;offset+=per)grid.append(makeTable(group.slice(offset,offset+per)));sheet.append(title,grid);out.append(sheet);
+ }
+}
+start.addEventListener('change',renderNumberSheet);months.addEventListener('change',renderNumberSheet);
+$('ns-print').addEventListener('click',()=>{renderNumberSheet();window.print();});
+const previous=updateStats;updateStats=function(){previous();renderNumberSheet();};
+window.addEventListener('hashchange',renderNumberSheet);
+renderNumberSheet();
+})();

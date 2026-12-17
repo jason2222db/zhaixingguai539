@@ -1,4 +1,7 @@
 import fs from 'node:fs';import {superPick} from './super_ai.mjs';import {settle} from './score_model.mjs';import {dateAt} from './forecast.mjs';
 const path='ai_super_history.json',rows=JSON.parse(fs.readFileSync('draws.json')),h=fs.existsSync(path)?JSON.parse(fs.readFileSync(path)):{records:[]};if(!Array.isArray(h.records))throw Error('戰績格式錯誤');const tw=()=>new Date(Date.now()+28800000).toISOString(),today=tw().slice(0,10),lookup=new Map(rows.map(r=>[r.date,r.nums]));
-if(process.env.PREDICT==='1'&&process.env.DRAW_OK==='1'&&dateAt(rows,1)===today&&tw().slice(11,16)<'20:00'&&!lookup.has(today)&&!h.records.some(r=>r.target===today)){const p=superPick(rows);if(tw().slice(0,10)===today&&tw().slice(11,16)<'20:00')h.records.push({...p,savedAt:new Date().toISOString(),model:'AI3.0'});}
-for(const r of h.records){const a=lookup.get(r.target);if(a){r.actual=a;Object.assign(r,settle(r.chosen,a,r.car));}}fs.writeFileSync(path+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(path+'.tmp',path);
+const target=dateAt(rows,1),cutoffMs=Date.parse(target+'T20:00:00+08:00');
+const canSave=()=>process.env.PREDICT==='1'&&process.env.DRAW_OK==='1'&&target>=tw().slice(0,10)&&Date.now()<cutoffMs&&!lookup.has(target)&&!h.records.some(r=>r.target===target);
+if(canSave()){const p=superPick(rows);if(p.target===target&&p.source===rows.at(-1).date&&canSave()){h.records.push({...p,savedAt:new Date().toISOString(),model:'AI3.0'});console.log('Saved AI 3.0 prediction:',target);}else console.log('AI 3.0 prediction skipped: cutoff reached or inconsistent target');}
+console.log('Next AI 3.0 prediction:',target,h.records.some(r=>r.target===target)?'saved':'not saved');
+for(const r of h.records){const a=lookup.get(r.target);if(a){r.actual=a;Object.assign(r,settle(r.chosen,a,r.car));}}h.records.sort((a,b)=>a.target.localeCompare(b.target));fs.writeFileSync(path+'.tmp',JSON.stringify(h,null,2)+'\n');fs.renameSync(path+'.tmp',path);

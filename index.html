@@ -323,7 +323,79 @@ html[data-zview=tails] #z2result td:nth-child(2){width:34%;}html[data-zview=tail
 #home-tails-summary .tail-home-label{font-size:14px;font-weight:700;color:#795025;min-width:32px;text-align:center}
 #home-tails-summary .tail-home-count{text-align:center;color:#795025;font-size:12px;margin:5px 0 9px}
 #home-tails-summary .tail-home-empty{font-size:13px;color:#795025}
-</style></head><body><header><h1><span class="ztitle-icon" aria-hidden="true">⭐</span>摘星怪</h1><p id="headerTaiwanTime">台灣時間｜--:--</p><p id="headerLastSync">最近成功更新｜尚未更新</p></header><main class="wrap"><div id="zback"><a href="?view=home#view=home">🏠 回首頁</a></div><div class="preview-banner">摘星怪 AI 2.1｜雲端同步版</div><div aria-label="最新一期開獎號碼" class="latest-draw"><div class="latest-heading"><span class="ztitle-icon" aria-hidden="true">🎱</span>最新一期開獎號碼</div><div class="latest-date" id="latestDrawDate">載入中…</div><div class="latest-balls" id="latestDrawBalls"></div><div class="history-entry"><a href="#view=history" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">📜</span>歷史開獎</a><a href="?view=numbersheet#view=numbersheet" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🗒️</span>號碼單</a></div><div class="latest-note">開獎紀錄依日期由新到舊排列</div><div class="auto-update-tools"><button id="checkOfficialNow" type="button"><span class="ztitle-icon" aria-hidden="true">🔄</span>立即檢查最新獎號</button><span aria-live="polite" id="officialStatus" role="status">等待檢查官方資料…</span></div></div><div id="cloudStatus" role="status" class="latest-draw">雲端資料載入中…</div><nav id="zmenu"><h2><span class="ztitle-icon" aria-hidden="true">🧭</span>功能選單</h2><div class="zgrid"><div class="zsummary"><a href="#view=ai" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🤖</span>AI選號</a><div class="zsummary-meta" id="home-ai-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-ai-balls"></div><a class="zfollow" href="#view=record" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🏆</span>AI選號歷史戰績</a></div><div class="zsummary"><a href="#view=weekday" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">📅</span>周公</a><div class="zsummary-meta" id="home-weekday-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-weekday-balls"></div><a class="zfollow" href="#view=heat" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🔥</span>周公熱度分析</a></div><div class="zsummary"><a href="#view=chase" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🎯</span>追號</a><div class="zsummary-meta" id="home-chase-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-chase-balls"></div><a class="zfollow" href="#view=skewer" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</a></div><div class="zsummary"><a href="#view=add" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🧮</span>加減號</a><div class="zsummary-meta" id="home-add-meta">統計載入中…</div><div class="zsummary-balls" id="home-add-balls" aria-live="polite"></div></div><div class="zsummary"><a href="#view=double" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🔗</span>雙號觸發</a><div class="zsummary-meta" id="home-double-meta">統計載入中…</div><div class="zsummary-balls" id="home-double-balls" aria-live="polite"></div></div><div class="zsummary"><a href="#view=cycle" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">📡</span>週期雷達</a><div class="zsummary-meta" id="home-cycle-meta">統計載入中…</div><div class="zsummary-balls" id="home-cycle-balls" aria-live="polite"></div></div></div><p><span class="ztitle-icon" aria-hidden="true">🛠️</span>進階研究功能</p><div class="zgrid"><div class="zsummary"><a href="#view=gap" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">⏳</span>遺漏週期</a><div class="zsummary-meta" id="home-gap-meta">統計載入中…</div><div class="zsummary-balls" id="home-gap-balls" aria-live="polite"></div></div><div class="zsummary"><a href="?view=tails#view=tails" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🎱</span>不同尾數熱門組合</a><div class="zsummary-meta" id="home-tails-meta">統計載入中…</div><div id="home-tails-summary" aria-live="polite"></div></div></div></nav><section class="panel" id="z2panel"><h2 id="z2title"></h2><div id="z2recent" hidden></div><p>研究版：間隔1期為下一期。短期樣本可能不足。驗證採時間順序60／20／20分割；初步門檻不等於證實可預測。日曆為動態研究結果，尚無跨期永久戰績。</p><label>統計區間 <select id="z2window"><option value="1">近一個月</option><option value="3">近三個月</option><option value="6">近半年</option><option value="12">近一年</option><option value="24">近兩年</option><option value="all" selected>全部歷史</option></select></label><label>起始號碼 <select id="z2num"><option value="0">全部</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option></select></label><label>最大間隔 <select id="z2lag"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></label><label>最低比例 <select id="z2min"><option>0</option><option selected>15</option><option>20</option><option>30</option></select>%</label><label>最少樣本 <select id="z2sample"><option>1</option><option selected>10</option><option>30</option><option>50</option></select></label><button id="z2run">開始分析</button><p id="z2info"></p><div id="z2result">請選擇條件後開始分析。</div><button id="z2prev">上一頁</button><span id="z2page"></span><button id="z2next">下一頁</button><button id="z2last">末頁</button></section><div aria-label="串燒同期號碼統計" class="skewer-panel" data-zgroup="nested"><div aria-hidden="true" hidden="" style="display:none!important"><h2 class="skewer-title"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</h2><p class="skewer-sub">找出歷史上同一期最常一起開出的號碼組合</p><div class="skewer-toolbar"><div aria-label="選擇串燒顆數" class="skewer-choices" role="group"><button aria-pressed="true" class="selected" data-skewer-size="2" type="button">兩顆</button><button aria-pressed="false" data-skewer-size="3" type="button">三顆</button><button aria-pressed="false" data-skewer-size="4" type="button">四顆</button></div><label>統計範圍 <select id="skewerWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="313">最近約 1 年（313 期）</option><option selected="" value="626">最近約 2 年（626 期）</option><option value="all">全部歷史</option></select></label></div><div class="preview-sort" data-preview-sort="top"><button class="selected" data-sort="count" type="button">開出次數最多</button><button data-sort="gap" type="button">距今期數最多</button></div><div aria-live="polite" class="skewer-result" id="skewerResults"></div><section class="skewer-zero"><h3><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒低頻至高頻組合</h3><p class="muted">顯示歷史曾開出的全部組合（排除 0 次）；可選填排除號碼，並依開出次數或距今期數排序。每頁 10 組。</p><div aria-label="選擇不搭組合" class="skewer-choices skewer-zero-choices" role="group"><button aria-pressed="true" class="selected" data-skewer-zero="3" type="button">三顆不搭</button><button aria-pressed="false" data-skewer-zero="4" type="button">四顆不搭</button></div><div class="skewer-lookup" hidden=""><h4 id="skewerLookupTitle">自選三顆查詢｜同期紀錄</h4><p class="muted" id="skewerLookupHint">選擇三個不同號碼，查詢該組合在目前統計範圍的同期次數及歷史比例。</p><div class="skewer-lookup-fields"><label>第一顆 <select aria-label="自選第一顆" id="skewerLookup1"></select></label><label>第二顆 <select aria-label="自選第二顆" id="skewerLookup2"></select></label><label>第三顆 <select aria-label="自選第三顆" id="skewerLookup3"></select></label><label hidden="" id="skewerLookupFourth">第四顆 <select aria-label="自選第四顆" id="skewerLookup4"></select></label><button id="skewerLookupGo" type="button">查詢組合</button></div><div aria-live="polite" class="skewer-lookup-result" id="skewerLookupResult"><p class="muted">請選好三顆號碼後按「查詢組合」。</p></div></div><div class="preview-sort" data-preview-sort="zero"><button class="selected" data-sort="count" type="button">開出次數最多</button><button data-sort="gap" type="button">距今期數最多</button></div><div class="preview-exclusions" id="previewExclusions"></div><div class="skewer-zero-panel" id="skewerZero3"></div><div class="skewer-zero-panel" hidden="" id="skewerZero4"></div></section></div><section class="streak-panel" data-zpage="ai" id="aiPanel" style="margin:18px 0;padding:18px;border:2px solid #d7a346;border-radius:18px;background:#fffaf0"><h2><span class="ztitle-icon" aria-hidden="true">🤖</span>AI選號</h2><p id="aiDate"></p><div aria-live="polite" id="aiBalls"></div><p class="muted" id="aiSource"></p><p class="muted">統計模型：近期頻率35%、星期頻率25%、星期熱度15%、追號20%、連莊5%，另以同期搭配微調。採平滑估計，非實際中獎機率。依最新資料推算下個例行開獎日，特殊假期以官方為準。本功能為本機規則選號，未連接即時AI服務。</p></section><section class="streak-panel" data-zpage="record" style="margin:16px 0;padding:18px;border:2px solid #d7a346;border-radius:18px"><h2><span class="ztitle-icon" aria-hidden="true">🏆</span>AI選號歷史戰績</h2><p class="muted">雲端正式紀錄與本機舊紀錄分開保存；未在開獎前保存的期數不補登。</p><p id="aiHistorySummary"></p><button id="exportLegacyAI">下載本機舊戰績備份</button><p id="legacyAIInfo"></p><div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>預測號碼</th><th>實際號碼</th><th>命中</th></tr></thead><tbody id="aiHistoryRows"></tbody></table></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="aiHistoryPrev">上一頁</button><span id="aiHistoryPage"></span><button id="aiHistoryNext">下一頁</button><button id="aiHistoryLast">末頁</button></div><p class="muted" id="aiHistoryNotice"></p></section><div class="skewer-custom" data-zpage="skewer"><div class="skewer-custom-head"><h2 class="custom-title"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</h2><span class="muted">依兩顆／三顆／四顆模式選擇 0～指定數量的號碼；全部為選填，不得重複。只選部分號碼時顯示所有符合的同期組合。</span></div>
+</style><style>
+#skewerCustomResults .range-counts{margin-top:10px;background:white;border-radius:9px;padding:1px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+#skewerCustomResults .range-counts>div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 0;line-height:1.4;border-top:1px solid #e4eaf0;color:#182e49}
+#skewerCustomResults .range-counts>div:first-child{font-size:13px;color:#51657b;border:0}
+#skewerCustomResults .range-counts b{white-space:nowrap;color:#a52b1a;-webkit-text-fill-color:#a52b1a}
+#skewerCustomResults .custom-analysis-table td:last-child{white-space:nowrap;color:#a52b1a}
+.rh{margin:5px 0 9px;min-width:0;font-size:15px;font-variant-numeric:tabular-nums;text-align:left}
+.rh summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;cursor:pointer;padding:10px 6px;min-height:44px;border-radius:8px;background:#f1f6fc;color:#173556;font-weight:700;list-style:none}
+.rh summary::-webkit-details-marker{display:none}
+.rh summary i{font-size:13px;font-style:normal;color:#12559a}
+.rh summary i:after{content:" ▾"}.rh[open] summary i:after{content:" ▴"}
+.rh summary b{color:#a52b1a}.rh-body{background:white;border:1px solid #dae4f0;border-radius:8px;overflow:hidden}
+.rh-stat,.rh-note{padding:9px;font-size:14px;color:#1c4267;line-height:1.55}
+.rh-note{color:#536878;font-size:12px}
+.rh-line{display:grid;grid-template-columns:1.45fr 1fr 1fr;padding:9px 5px;text-align:right;font-size:clamp(12px,3.6vw,15px);color:#263b50;border-bottom:1px solid #edf1f6}
+.rh-line>:first-child{text-align:left}.rh-title{background:#f0f4fa;font-weight:700}.rh-quick{font-weight:700;color:#075fb5}
+.rh-list{max-height:340px;overflow:auto}
+@media(max-width:380px){.rh summary{font-size:13px;padding:8px 3px}}
+</style><style>
+.rk-guide{font-size:13px;text-align:center;color:#87521a;margin:10px 5px 0}
+.rank-line{padding-top:21px!important;overflow:visible!important;justify-content:center;align-items:center;flex-wrap:nowrap!important}
+.rank-line>[data-place]{position:relative!important;overflow:visible!important}
+.rank-line>[data-place]::before{content:'#' attr(data-place)!important;position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:700 12px/16px system-ui;color:#625437!important;-webkit-text-fill-color:#625437!important;white-space:nowrap}
+#pk-home .rank-line>[data-place],#aiPanel .rank-line>[data-place]{background:linear-gradient(#fff2aa,#ffbe39)!important;color:#792d09!important;-webkit-text-fill-color:#792d09!important;border:1px solid #e3a52b!important;box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;flex:0 1 41px;max-width:clamp(30px,9vw,41px);width:clamp(30px,9vw,41px);height:clamp(30px,9vw,41px);border-radius:50%;font-size:clamp(16px,5vw,21px)!important;padding:0!important}
+#pk-home .rank-line>[data-place]:nth-child(-n+2),#aiPanel .rank-line>[data-place]:nth-child(-n+2){outline:2.5px solid #d71d25!important;outline-offset:0;border-color:#fff4bd!important}
+#pk-home .rank-line>[data-place]:nth-child(-n+2)::before,#aiPanel .rank-line>[data-place]:nth-child(-n+2)::before{color:#bc181e!important;-webkit-text-fill-color:#bc181e!important}
+#aiPanel .rank-line,#pk-home .rank-line{display:flex;gap:clamp(6px,2.2vw,10px)!important;max-width:100%;padding-bottom:4px!important}
+.z-ai-balls.rank-line>[data-place]::before{font-size:11px;top:-17px}
+</style><style>
+#weekdayResults .wk-tip{font-size:14px;color:#526174;margin:8px 0 12px}
+.wk-group{background:#fff;border:1px solid #eed8b5;border-radius:11px;margin:7px 0;font-variant-numeric:tabular-nums}
+.wk-group summary{list-style:none;display:grid;grid-template-columns:max-content minmax(0,1fr) 12px;gap:7px;align-items:start;padding:10px 8px;cursor:pointer;font-size:clamp(15px,4.2vw,18px);line-height:1.65}
+.wk-group summary::-webkit-details-marker{display:none}
+.wk-group summary::after{content:'▾';color:#95511b;text-align:right}
+.wk-group[open] summary::after{content:'▴'}
+.wk-group[open] summary{background:#fff3da;border-radius:11px 11px 0 0}
+.wk-label{color:#a22019;font-weight:750;white-space:nowrap}
+
+.wk-group{container-type:inline-size}
+.wk-group summary{--diam:clamp(30px,9.6vw,52px)}
+@supports (width:1cqw){.wk-group summary{--diam:clamp(26px,calc(25cqw - 33px),52px)}}
+.wk-group summary::after,.wk-group .wk-label{line-height:var(--diam)}
+.wk-nums{display:flex;flex-wrap:wrap;gap:6px 4px;min-width:0}
+.wk-nums .ball{width:var(--diam);height:var(--diam);flex:0 0 var(--diam);font-size:clamp(14px,calc(var(--diam)*.49),25.2px);line-height:1;margin:0}
+@container (max-width:305px){.wk-group summary{font-size:14px;gap:4px;padding:8px 5px;--diam:clamp(24px,calc(25cqw - 27px),38px)}}
+.wk-detail{padding:10px;color:#584834;font-size:14px;line-height:1.6}
+.wk-line{display:grid;grid-template-columns:15% 60% 25%;align-items:center;text-align:center;padding:7px 0;border-bottom:1px solid #eee}
+.wk-head{background:#f4f7fb;color:#445772;font-size:12px;margin-top:8px}
+.wk-line b{color:#134d82}
+</style><style>@media(max-width:680px){
+ html[data-zview="weekday"] main.wrap{width:100%;min-width:0;padding:0 8px}
+ html[data-zview="weekday"] .weekday-panel{width:100%;min-width:0;max-width:100%;padding:10px;overflow:visible;overflow-wrap:anywhere}
+ .weekday-panel .weekday-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+ .weekday-panel .weekday-toolbar label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px;min-width:0;margin:0}
+ .weekday-panel .weekday-toolbar label:last-child{grid-column:1/-1}
+ .weekday-panel .weekday-toolbar :is(input,select){box-sizing:border-box;min-width:0;width:100%;max-width:100%;font-size:16px;height:44px;padding:7px 6px;margin:0}
+ .weekday-panel .weekday-label{white-space:nowrap;text-align:center;padding:10px;font-size:16px;line-height:22px}
+ #weekdayResults .wk-group summary{font-size:clamp(14px,4vw,17px);padding:9px 5px;grid-template-columns:max-content minmax(0,1fr) 12px;gap:5px;--diam:clamp(26px,calc(25vw - 40px),44px)}
+ #weekdayResults .wk-nums{gap:6px 4px;min-width:0;max-width:100%}
+ #weekdayResults .wk-nums .ball{box-sizing:border-box;min-width:0;max-width:100%;padding:0}
+ #weekdayResults .wk-line{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1.4fr)}
+ #weekdayResults .wk-line>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ #weekdayResults .wk-detail{padding:8px 5px}
+ #weekdayResults .weekday-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:6px}
+ #weekdayResults .weekday-item{min-width:0;padding:9px 3px}
+ #weekdayResults .weekday-percent{white-space:normal;overflow-wrap:anywhere}
+ #weekdayResults .preview-pages{display:flex;flex-wrap:wrap;max-width:100%;justify-content:center;gap:6px;font-size:14px}
+ #weekdayResults .preview-pages>*{min-width:0;max-width:100%;margin:0;font-size:14px}
+ #weekdayResults .preview-pages button{min-height:40px;padding:7px 9px}
+ #weekdayResults .preview-pages input{font-size:16px;width:54px!important;padding:6px}
+}
+@media(max-width:345px){#weekdayResults .wk-group summary{--diam:32px;font-size:14px}}
+</style></head><body><header><h1><span class="ztitle-icon" aria-hidden="true">⭐</span>摘星怪</h1><p id="headerTaiwanTime">台灣時間｜--:--</p><p id="headerLastSync">最近成功更新｜尚未更新</p></header><main class="wrap"><div id="zback"><a href="?view=home#view=home">🏠 回首頁</a></div><div class="preview-banner">摘星怪 AI 2.1｜雲端同步版</div><div aria-label="最新一期開獎號碼" class="latest-draw"><div class="latest-heading"><span class="ztitle-icon" aria-hidden="true">🎱</span>最新一期開獎號碼</div><div class="latest-date" id="latestDrawDate">載入中…</div><div class="latest-balls" id="latestDrawBalls"></div><div class="history-entry"><a href="#view=history" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">📜</span>歷史開獎</a><a href="?view=numbersheet#view=numbersheet" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🗒️</span>號碼單</a></div><div class="latest-note">開獎紀錄依日期由新到舊排列</div><div class="auto-update-tools"><button id="checkOfficialNow" type="button"><span class="ztitle-icon" aria-hidden="true">🔄</span>立即檢查最新獎號</button><span aria-live="polite" id="officialStatus" role="status">等待檢查官方資料…</span></div></div><div id="cloudStatus" role="status" class="latest-draw">雲端資料載入中…</div><nav id="zmenu"><h2><span class="ztitle-icon" aria-hidden="true">🧭</span>功能選單</h2><div class="zgrid"><a style="grid-column:1/-1" href="#view=skewer" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</a><div class="zsummary" id="pk-home"><a href="?view=ai#view=ai" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🤖</span>AI 選號 PK</a><div class="rk-guide">依排名由左至右排列，紅圈為各自前兩名</div><div class="pk-label">AI 選號（2.5）</div><div class="zsummary-meta" id="home-ai-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-ai-balls"></div><a class="zfollow" href="?view=record#view=record" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🏆</span>雙方歷史戰績</a></div><div class="zsummary"><a href="#view=weekday" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">📅</span>周公</a><div class="zsummary-meta" id="home-weekday-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-weekday-balls"></div><a class="zfollow" href="#view=heat" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🔥</span>周公熱度分析</a></div><div class="zsummary"><a href="#view=chase" rel="noopener" target="_blank"><span class="ztitle-icon" aria-hidden="true">🎯</span>追號</a><div class="zsummary-meta" id="home-chase-meta"></div><div aria-live="polite" class="zsummary-balls" id="home-chase-balls"></div></div><div class="zsummary"><a href="#view=add" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🧮</span>加減號</a><div class="zsummary-meta" id="home-add-meta">統計載入中…</div><div class="zsummary-balls" id="home-add-balls" aria-live="polite"></div></div><div class="zsummary"><a href="#view=double" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🔗</span>雙號觸發</a><div class="zsummary-meta" id="home-double-meta">統計載入中…</div><div class="zsummary-balls" id="home-double-balls" aria-live="polite"></div></div><div class="zsummary"><a href="#view=cycle" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">📡</span>週期雷達</a><div class="zsummary-meta" id="home-cycle-meta">統計載入中…</div><div class="zsummary-balls" id="home-cycle-balls" aria-live="polite"></div></div></div><p><span class="ztitle-icon" aria-hidden="true">🛠️</span>進階研究功能</p><div class="zgrid"><div class="zsummary"><a href="#view=gap" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">⏳</span>遺漏週期</a><div class="zsummary-meta" id="home-gap-meta">統計載入中…</div><div class="zsummary-balls" id="home-gap-balls" aria-live="polite"></div></div><div class="zsummary"><a href="?view=tails#view=tails" target="_blank" rel="noopener"><span class="ztitle-icon" aria-hidden="true">🎱</span>不同尾數熱門組合</a><div class="zsummary-meta" id="home-tails-meta">統計載入中…</div><div id="home-tails-summary" aria-live="polite"></div></div></div></nav><section class="panel" id="z2panel"><h2 id="z2title"></h2><div id="z2recent" hidden></div><p>研究版：間隔1期為下一期。短期樣本可能不足。驗證採時間順序60／20／20分割；初步門檻不等於證實可預測。日曆為動態研究結果，尚無跨期永久戰績。</p><label>統計區間 <select id="z2window"><option value="1">近一個月</option><option value="3">近三個月</option><option value="6">近半年</option><option value="12">近一年</option><option value="24">近兩年</option><option value="all" selected>全部歷史</option></select></label><label>起始號碼 <select id="z2num"><option value="0">全部</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option></select></label><label>最大間隔 <select id="z2lag"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></label><label>最低比例 <select id="z2min"><option>0</option><option selected>15</option><option>20</option><option>30</option></select>%</label><label>最少樣本 <select id="z2sample"><option>1</option><option selected>10</option><option>30</option><option>50</option></select></label><button id="z2run">開始分析</button><p id="z2info"></p><div id="z2result">請選擇條件後開始分析。</div><button id="z2prev">上一頁</button><span id="z2page"></span><button id="z2next">下一頁</button><button id="z2last">末頁</button></section><div aria-label="串燒同期號碼統計" class="skewer-panel" data-zgroup="nested"><div aria-hidden="true" hidden="" style="display:none!important"><h2 class="skewer-title"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</h2><p class="skewer-sub">找出歷史上同一期最常一起開出的號碼組合</p><div class="skewer-toolbar"><div aria-label="選擇串燒顆數" class="skewer-choices" role="group"><button aria-pressed="true" class="selected" data-skewer-size="2" type="button">兩顆</button><button aria-pressed="false" data-skewer-size="3" type="button">三顆</button><button aria-pressed="false" data-skewer-size="4" type="button">四顆</button></div><label>統計範圍 <select id="skewerWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="313">最近約 1 年（313 期）</option><option selected="" value="626">最近約 2 年（626 期）</option><option value="all">全部歷史</option></select></label></div><div class="preview-sort" data-preview-sort="top"><button class="selected" data-sort="count" type="button">開出次數最多</button><button data-sort="gap" type="button">距今期數最多</button></div><div aria-live="polite" class="skewer-result" id="skewerResults"></div><section class="skewer-zero"><h3><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒低頻至高頻組合</h3><p class="muted">顯示歷史曾開出的全部組合（排除 0 次）；可選填排除號碼，並依開出次數或距今期數排序。每頁 10 組。</p><div aria-label="選擇不搭組合" class="skewer-choices skewer-zero-choices" role="group"><button aria-pressed="true" class="selected" data-skewer-zero="3" type="button">三顆不搭</button><button aria-pressed="false" data-skewer-zero="4" type="button">四顆不搭</button></div><div class="skewer-lookup" hidden=""><h4 id="skewerLookupTitle">自選三顆查詢｜同期紀錄</h4><p class="muted" id="skewerLookupHint">選擇三個不同號碼，查詢該組合在目前統計範圍的同期次數及歷史比例。</p><div class="skewer-lookup-fields"><label>第一顆 <select aria-label="自選第一顆" id="skewerLookup1"></select></label><label>第二顆 <select aria-label="自選第二顆" id="skewerLookup2"></select></label><label>第三顆 <select aria-label="自選第三顆" id="skewerLookup3"></select></label><label hidden="" id="skewerLookupFourth">第四顆 <select aria-label="自選第四顆" id="skewerLookup4"></select></label><button id="skewerLookupGo" type="button">查詢組合</button></div><div aria-live="polite" class="skewer-lookup-result" id="skewerLookupResult"><p class="muted">請選好三顆號碼後按「查詢組合」。</p></div></div><div class="preview-sort" data-preview-sort="zero"><button class="selected" data-sort="count" type="button">開出次數最多</button><button data-sort="gap" type="button">距今期數最多</button></div><div class="preview-exclusions" id="previewExclusions"></div><div class="skewer-zero-panel" id="skewerZero3"></div><div class="skewer-zero-panel" hidden="" id="skewerZero4"></div></section></div><section class="streak-panel" data-zpage="ai" id="aiPanel" style="margin:18px 0;padding:18px;border:2px solid #d7a346;border-radius:18px;background:#fffaf0"><h2><span class="ztitle-icon" aria-hidden="true">🤖</span>AI選號</h2><p id="aiDate"></p><div aria-live="polite" id="aiBalls"></div><p class="muted" id="aiSource"></p><p class="muted">統計模型：近期頻率35%、星期頻率25%、星期熱度15%、追號20%、連莊5%，另以同期搭配微調。採平滑估計，非實際中獎機率。依最新資料推算下個例行開獎日，特殊假期以官方為準。本功能為本機規則選號，未連接即時AI服務。</p></section><section class="streak-panel" data-zpage="record" style="margin:16px 0;padding:18px;border:2px solid #d7a346;border-radius:18px"><h2><span class="ztitle-icon" aria-hidden="true">🏆</span>AI選號歷史戰績</h2><p class="muted">雲端正式紀錄與本機舊紀錄分開保存；未在開獎前保存的期數不補登。</p><p id="aiHistorySummary"></p><button id="exportLegacyAI">下載本機舊戰績備份</button><p id="legacyAIInfo"></p><div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>預測號碼</th><th>實際號碼</th><th>命中</th></tr></thead><tbody id="aiHistoryRows"></tbody></table></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="aiHistoryPrev">上一頁</button><span id="aiHistoryPage"></span><button id="aiHistoryNext">下一頁</button><button id="aiHistoryLast">末頁</button></div><p class="muted" id="aiHistoryNotice"></p></section><div class="skewer-custom" data-zpage="skewer"><div class="skewer-custom-head"><h2 class="custom-title"><span class="ztitle-icon" aria-hidden="true">🍢</span>串燒</h2><span class="muted">依兩顆／三顆／四顆模式選擇 0～指定數量的號碼；全部為選填，不得重複。只選部分號碼時顯示所有符合的同期組合。</span></div>
 <div aria-label="自選號碼串燒顆數" class="skewer-choices skewer-custom-choices" role="group"><button aria-pressed="true" class="selected" data-skewer-custom-size="2" type="button">兩顆</button><button aria-pressed="false" data-skewer-custom-size="3" type="button">三顆</button><button aria-pressed="false" data-skewer-custom-size="4" type="button">四顆</button><button aria-pressed="false" data-skewer-custom-size="5" type="button">五顆</button></div><div class="custom-window-row"><label for="customStatWindow">統計範圍 <select id="customStatWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="313">最近約 1 年（313 期）</option><option selected="" value="626">最近約 2 年（626 期）</option><option value="all">全部歷史</option></select></label></div><div class="custom-pick-area" id="customPickArea"><label>第 1 個號碼（選填）<select aria-label="自選第1顆" id="skewerPick"><option value="">不選擇</option></select></label></div><div class="preview-sort" data-preview-sort="custom"><button class="selected" data-sort="count" type="button">開出次數最多</button><button data-sort="gap" type="button">距今期數最多</button></div><div aria-live="polite" id="skewerCustomResults"><p class="muted">請先選擇一顆號碼。</p></div></div><p class="skewer-note">只統計同一期共同開出的次數；歷史出現頻率不代表未來較容易開出。</p></div><div aria-label="星期幾常開的號碼" class="weekday-panel" data-zpage="weekday"><h2><span class="ztitle-icon" aria-hidden="true">📅</span>周公</h2><p class="muted">依所選日期的星期，統計歷史上同一星期幾最常開出的號碼。</p><div class="weekday-toolbar"><label for="weekdayDate">對應日期 <input id="weekdayDate" type="date"/></label><span class="weekday-label" id="weekdayLabel"></span><label for="weekdayWindow">統計範圍 <select id="weekdayWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="all">全部歷史</option><option value="626">最近約兩年（626 期）</option><option value="313">最近約一年（313 期）</option></select></label></div><div aria-live="polite" id="weekdayResults"></div><p class="muted">僅為歷史出現次數統計，不代表這些號碼在未來更容易開出。</p></div><section class="heat-panel" data-zpage="heat" id="heatPanel"><h2><span class="ztitle-icon" aria-hidden="true">🔥</span>周公熱度分析</h2><p class="muted">比較區間 A − 比較區間 B｜01～39 全部號碼；比較的是歷史開出率，不是未來中獎機率。</p><div class="weekday-toolbar"><label>統計星期 <select id="heatDay"><option value="all">全部星期</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></label><label>比較區間 A <select id="heatWindowA"><option value="1">最近一個月</option><option selected="" value="3">最近三個月</option><option value="6">最近六個月</option><option value="12">最近一年</option><option value="24">最近兩年</option><option value="all">全部歷史</option></select></label><label>比較區間 B <select id="heatWindowB"><option value="1">最近一個月</option><option value="3">最近三個月</option><option value="6">最近六個月</option><option selected="" value="12">最近一年</option><option value="24">最近兩年</option><option value="all">全部歷史</option></select></label><label>熱門搭配統計期間 <select id="heatPairWindow"><option value="3">最近三個月</option><option selected="" value="12">最近一年</option><option value="24">最近兩年</option><option value="all">全部歷史</option></select></label></div><div class="preview-sort" data-preview-sort="heat"><button class="selected" data-sort="rise" type="button">升溫最多</button><button data-sort="fall" type="button">降溫最多</button></div><div id="heatResults"></div></section><div aria-label="追號間隔關聯分析" class="chase-panel" data-zpage="chase"><h2><span class="ztitle-icon" aria-hidden="true">🎯</span>追號</h2><p class="muted">選擇一個起始號碼，查看它出現後「隔指定期數」開出的號碼統計。</p><div class="auto-chase"><h3><span class="ztitle-icon" aria-hidden="true">🎯</span>下一期自動追號觀察</h3><p class="muted" id="autoChaseMeta"></p><div id="autoChaseResults"></div><p class="muted">僅顯示歷史比例達 15%（含）以上的關聯。依最近 10 期的號碼及其間隔，回查歷史同期關聯。排序為歷史統計分數，不是實際中獎機率；各期開獎仍屬隨機事件。</p></div><h3><span class="ztitle-icon" aria-hidden="true">🔎</span>手動查詢</h3><p class="muted">只顯示歷史樣本比例達 20%（含）以上的後續號碼，未達門檻的結果不顯示。</p><div class="chase-toolbar"><label for="chaseTrigger">起始號碼 <select id="chaseTrigger"></select></label><label for="chaseLag">間隔期數 <select id="chaseLag"></select></label><label for="chaseWindow">統計範圍 <select id="chaseWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="313">最近約一年（313 期）</option><option selected="" value="626">最近約兩年（626 期）</option><option value="all">全部歷史</option></select></label></div><div aria-live="polite" id="chaseResults"></div><p class="muted">「隔 1 期」代表下一期；只計算有完整後續資料的起始期。歷史關聯不代表下一期中獎機率較高。</p></div><div class="tabs" data-zother="1"><button class="active" data-tab="history">開獎紀錄</button><button data-tab="frequency">號碼統計</button><button data-tab="patterns">同期組合與間隔</button><button data-tab="recommend">綜合推薦</button><button data-tab="backtest">歷史回測</button><button data-tab="import">新增資料</button></div>
 <section class="panel" data-zpage="history" id="history"><h2><span class="ztitle-icon" aria-hidden="true">📜</span>歷史開獎</h2><div class="controls"><label>年份 <select id="historyYear"></select></label><label>日期搜尋 <input id="filterdate" type="date"/></label><label>星期篩選 <select id="historyWeekday"><option value="all">全部星期</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></label><label>號碼搜尋 <input id="filternum" max="39" min="1" placeholder="01～39" type="number"/></label><button id="clearfilter">清除條件</button></div><p class="muted" id="shown"></p><div class="tablewrap"><table><thead><tr><th>日期（新→舊）</th><th>開獎號碼</th></tr></thead><tbody id="historybody"></tbody></table></div><div class="controls"><button id="prev">上一頁</button><span id="pageinfo"></span><button id="next">下一頁</button><button id="historyLast" type="button">末頁</button></div></section>
 <section class="panel hide" data-zother="1" id="frequency"><h2><span class="ztitle-icon" aria-hidden="true">📊</span>01～39 號碼統計</h2><label>分析最近 <select id="freqWindow"><option value="1m">近一個月</option><option value="3m">近三個月</option><option value="6m">近半年</option><option value="all">全部歷史</option><option value="100">100 期</option><option value="313">約 1 年（313 期）</option><option value="626">約 2 年（626 期）</option></select></label><p class="muted">統計次數僅描述過去，不代表未來較容易開出。</p><div id="freqTable"></div></section>
@@ -531,7 +603,31 @@ function scheduledOfficialCheck(){
  function comboStats(rows,k,selected){const map=new Map();for(const r of rows)for(const key of combos([...r.nums].sort((a,b)=>a-b),k))if(!selected||key.split('-').map(Number).includes(selected)){let o=map.get(key);if(!o){o={key,count:0,date:'',gap:Infinity};map.set(key,o);}o.count++;}const lookup=new Map();for(let i=data.length-1;i>=0;i--){const r=data[i];for(const key of combos([...r.nums].sort((a,b)=>a-b),k))if(map.has(key)&&!lookup.has(key)){lookup.set(key,{date:r.date,gap:data.length-1-i});if(lookup.size===map.size)break;}if(lookup.size===map.size)break;}return [...map.values()].map(o=>({...o,...(lookup.get(o.key)||{})}));}
  function sortCombos(items,sort){return items.sort((a,b)=>sort==='gap'?(b.gap-a.gap||b.count-a.count||a.key.localeCompare(b.key)):(b.count-a.count||b.gap-a.gap||a.key.localeCompare(b.key)));}
  function pages(el,total,st,rerender){const max=Math.max(1,Math.ceil(total/10));st.page=Math.max(0,Math.min(st.page,max-1));const div=document.createElement('div');div.className='preview-pages';div.innerHTML=`<button type="button" data-dir="prev" ${st.page===0?'disabled':''}>上一頁</button><span>第 ${st.page+1} / ${max} 頁</span><button type="button" data-dir="next" ${st.page===max-1?'disabled':''}>下一頁</button><button type="button" data-dir="last" ${st.page===max-1?'disabled':''}>末頁</button><label>跳至 <input type="number" min="1" max="${max}" value="${st.page+1}" aria-label="跳至頁數"> 頁</label><button type="button" data-dir="go">前往</button>`;el.appendChild(div);div.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset.dir;if(d==='prev')st.page--;else if(d==='next')st.page++;else if(d==='last')st.page=max-1;else {const p=Number(div.querySelector('input').value);if(!Number.isInteger(p)||p<1||p>max)return;st.page=p-1;}rerender();});div.querySelector('input').onkeydown=e=>{if(e.key==='Enter')div.querySelector('[data-dir="go"]').click();};}
- function comboView(el,items,st,context,rerender){sortCombos(items,st.sort);const total=items.length;st.page=Math.min(st.page,Math.max(0,Math.ceil(total/10)-1));el.innerHTML=`<p class="muted">${context} · 共 ${total.toLocaleString()} 組 · 每頁 10 組</p>`+(total?items.slice(st.page*10,st.page*10+10).map((o,i)=>`<div class="skewer-item preview-skewer-row"><span class="skewer-rank">#${st.page*10+i+1}</span><div style="flex:1">${balls(o.key.split('-').map(Number))}</div><div class="preview-skewer-info"><div class="skewer-count">共同 ${o.count} 次</div><div class="preview-meta">最近：${o.date||'—'}</div><div class="preview-meta">距今：${Number.isFinite(o.gap)?o.gap+' 期':'—'}</div></div></div>`).join(''):'<p class="muted">目前沒有曾共同開出的符合組合。</p>');pages(el,total,st,rerender);}
+ function repeatHistory(key,rows){
+   const wanted=key.split('-').map(Number),hits=[];
+   for(let i=0;i<rows.length;i++){
+     if(wanted.every(n=>rows[i].nums.includes(n)))hits.push({date:rows[i].date,ago:rows.length-1-i});
+   }
+   let within=0;
+   for(let i=1;i<hits.length;i++){
+     hits[i].interval=hits[i-1].ago-hits[i].ago;
+     if(hits[i].interval<=100)within++;
+   }
+   return {hits,within};
+ }
+ function repeatPanel(key,rows){
+   const {hits,within}=repeatHistory(key,rows),n=hits.length-1;
+   if(!hits.length)return '';
+   const label=key.split('-').map(fmt).join('・');
+   const stat=n?`共 ${n} 段相鄰間隔，其中 <strong>${within} 段</strong>在 100 期內（${(within*100/n).toFixed(1)}%）`:'區間內只有 1 次，還無法計算重複間隔。';
+   const lines=hits.slice().reverse().map(h=>`<div class="rh-line"><time>${h.date.replaceAll('-','/')}</time><span>${h.ago} 期</span><span class="${h.interval<=100?'rh-quick':''}">${h.interval?h.interval+' 期':'—'}</span></div>`).join('');
+   return `<details class="rh" data-group="${key}"><summary><span>${label}</span><span><b>${hits.length} 次</b> <i>明細</i></span></summary>
+   <div class="rh-body"><div class="rh-stat">${stat}</div>
+   <div class="rh-line rh-title"><span>開獎日期</span><span>距今</span><span>距上次</span></div>
+   <div class="rh-list" tabindex="0" aria-label="${label} 歷次開獎">${lines}</div>
+   <div class="rh-note">最新一期距今 0 期。藍字代表相隔 1～100 期。僅計所選區間內已完成的間隔，最早一筆以「—」表示。歷史比例不代表下次開出的機率。</div></div></details>`;
+ }
+ function comboView(el,items,st,context,rerender){const period=sliceWindow($(st===state.custom?"customStatWindow":"skewerWindow").value);sortCombos(items,st.sort);const total=items.length;st.page=Math.min(st.page,Math.max(0,Math.ceil(total/10)-1));el.innerHTML=`<p class="muted">${context} · 共 ${total.toLocaleString()} 組 · 每頁 10 組 · 點明細查看日期與間隔</p>`+(total?items.slice(st.page*10,st.page*10+10).map((o,i)=>`<div class="skewer-item preview-skewer-row"><span class="skewer-rank">#${st.page*10+i+1}</span><div style="flex:1">${balls(o.key.split('-').map(Number))}</div><div class="preview-skewer-info"><div class="preview-meta">最近：${o.date||'—'}</div><div class="preview-meta">距今：${Number.isFinite(o.gap)?o.gap+' 期':'—'}</div></div></div>${repeatPanel(o.key,period)}`).join(''):'<p class="muted">目前沒有曾共同開出的符合組合。</p>');pages(el,total,st,rerender);}
  let exclusions=[];function showExclusions(){const k=skewerLookupSize,el=$('previewExclusions');el.innerHTML='<strong>自選'+(k===3?'三':'四')+'顆不搭（可留空）</strong>'+Array.from({length:k},(_,i)=>`<select aria-label="排除號碼 ${i+1}" data-exclude="${i}"><option value="">不指定</option>${Array.from({length:39},(_,j)=>`<option value="${j+1}" ${exclusions[i]===j+1?'selected':''}>${fmt(j+1)}</option>`).join('')}</select>`).join('')+'<button type="button" id="previewExcludeGo">查詢</button><button type="button" id="previewExcludeClear">清除</button>';el.querySelector('#previewExcludeGo').onclick=()=>{const values=[...el.querySelectorAll('select')].map(x=>Number(x.value)).filter(Boolean);if(new Set(values).size!==values.length){alert('排除號碼請勿重複');return;}exclusions=values;state.zero.page=0;renderZeroPreview();};el.querySelector('#previewExcludeClear').onclick=()=>{exclusions=[];state.zero.page=0;showExclusions();renderZeroPreview();};}
  function renderZeroPreview(){const k=skewerLookupSize,rows=sliceWindow($('skewerWindow').value),el=$('skewerZero'+k);const items=comboStats(rows,k).filter(o=>!o.key.split('-').map(Number).some(n=>exclusions.includes(n)));comboView(el,items,state.zero,`${k} 顆不搭 · 排除號碼：${exclusions.length?exclusions.map(fmt).join('、'):'無'}`,renderZeroPreview);}
  function renderTopPreview(){const rows=sliceWindow($('skewerWindow').value),el=$('skewerResults');comboView(el,comboStats(rows,skewerSize),state.top,`分析 ${rows.length} 期 · ${skewerSize} 顆串燒`,renderTopPreview);}
@@ -565,7 +661,11 @@ function scheduledOfficialCheck(){
      return required.length===0||[...selected].every(n=>nums.includes(n));
    });
  }
- function groupTable(items){return `<div class="custom-analysis-scroll"><table class="custom-analysis-table"><thead><tr><th>組合</th><th>同期次數</th><th>最近開出日期</th><th>距今期數</th></tr></thead><tbody>${items.map(o=>`<tr><td>${balls(o.key.split('-').map(Number))}</td><td>${o.count} 次</td><td>${o.date||'—'}</td><td>${Number.isFinite(o.gap)?o.gap+' 期':'—'}</td></tr>`).join('')}</tbody></table></div>`;}
+ function groupTable(items){
+   const period=sliceWindow($('customStatWindow').value);
+   return items.map(o=>`<div class="custom-analysis-summary">${o.base?'<small>原始搭配號碼 '+o.base.split('-').map(fmt).join('・')+'</small>':''}${balls(o.key.split('-').map(Number))}
+     ${o.count?`最近開出 ${o.date}｜距今 ${o.gap} 期${repeatPanel(o.key,period)}`:'所選區間開出 <strong>0 次</strong>'}</div>`).join('');
+ }
  function renderCustomPreview(){
    syncPickFields();
    const el=$('skewerCustomResults'),k=skewerCustomSize,selected=pickedNums(),rows=sliceWindow($('customStatWindow').value);
@@ -591,7 +691,13 @@ function scheduledOfficialCheck(){
      grouped.sort((a,b)=>state.custom.sort==='gap'?b.gap-a.gap:b.count-a.count||a.gap-b.gap);
      const max=Math.max(1,Math.ceil(grouped.length/10));state.custom.page=Math.min(state.custom.page,max-1);
      const colored=(r)=>{const matched=r.nums.filter(n=>selected.includes(n)),other=r.nums.filter(n=>!selected.includes(n));return '<div class="balls">'+[...matched,...other].map(n=>`<span class="ball" style="${selected.includes(n)?'background:#fff1d6;color:#a92519;border:1px solid #d4a34d':'background:#e1eeff;color:#1769c2;border:1px solid #4689ce'}">${fmt(n)}</span>`).join('')+'</div>';};
-     el.innerHTML=headline+(fallback?'<p>完整組合未曾同期開出，改查少一顆的搭配。</p>':'')+`<p>共 ${grouped.length} 個不同開獎期，每頁10期。金色：符合自選號碼；藍色：同期其他號碼。每期只計一次。次數排序依該期符合組合的最高歷史次數。</p>`+grouped.slice(state.custom.page*10,state.custom.page*10+10).map(r=>`<div class="custom-analysis-summary"><strong>${r.date}｜距今 ${r.gap} 期</strong>${colored(r)}</div>`).join('');
+     function rangeCounts(keys,date){
+       const list=keys.slice().sort((a,b)=>stats.get(b)-stats.get(a)||a.localeCompare(b));
+       return '<div class="range-counts" data-draw="'+date+'"><div>組合<strong>所選區間開出次數</strong></div>'+list.map(key=>repeatPanel(key,rows)).join('')+'</div>';
+     }
+     const note=fallback?`<p class="custom-warning">完整組合 ${selectedStr} 在所選區間開出 0 次。以下列出符合其中 ${k-1} 顆的搭配。</p>`:'';
+     el.innerHTML=headline+note+`<p>共 ${grouped.length} 期，每頁 10 期。金色為自選號碼。點「明細」查看開獎日期與重複間隔。各組次數統計整個所選區間，依次數排序時以該期最高次數為準。</p>`+
+       grouped.slice(state.custom.page*10,state.custom.page*10+10).map(r=>`<div class="custom-analysis-summary"><strong>${r.date}｜距今 ${r.gap} 期</strong>${colored(r)}${rangeCounts(r.keys,r.date)}</div>`).join('');
      pages(el,grouped.length,state.custom,renderCustomPreview);return;
    }
    // 在全部指定 k 顆的情況，先展示精確組合的統計，若 0 次再拆解 k-1 顆。
@@ -623,7 +729,7 @@ function scheduledOfficialCheck(){
      valid.sort((a,b)=>state.custom.sort==='gap'?(b.gap-a.gap||b.count-a.count||a.key.localeCompare(b.key)):(b.count-a.count||b.gap-a.gap||a.key.localeCompare(b.key)));
      const max=Math.max(1,Math.ceil(valid.length/10));state.custom.page=Math.min(state.custom.page,max-1);
      const slice=valid.slice(state.custom.page*10,state.custom.page*10+10);
-     html+=`<p class="muted">共 ${valid.length} 筆搭配紀錄，每頁 10 名，依目前排序排列。</p><div class="custom-analysis-scroll"><table class="custom-analysis-table"><thead><tr><th>原始子組合</th><th>搭配組合</th><th>開出次數</th><th>最近日期</th><th>距今</th></tr></thead><tbody>${slice.map(o=>`<tr><td>${o.base.split('-').map(n=>fmt(Number(n))).join('・')}</td><td>${balls(o.key.split('-').map(Number))}</td><td>${o.count} 次</td><td>${o.date||'—'}</td><td>${Number.isFinite(o.gap)?o.gap+' 期':'—'}</td></tr>`).join('')}</tbody></table></div>`;
+     html+=`<p class="muted">共 ${valid.length} 筆搭配紀錄，每頁 10 名。</p>`+groupTable(slice);
      el.innerHTML=html;pages(el,valid.length,state.custom,renderCustomPreview);return;
    }
    // 一顆／部分選擇／全不選：篩選所有含已選號碼的 k 顆組合，沿用 10 組分頁。
@@ -638,19 +744,50 @@ function scheduledOfficialCheck(){
    if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return;
    const [y,m,d]=value.split('-').map(Number),day=new Date(y,m-1,d).getDay();
    $('weekdayLabel').textContent='星期'+['日','一','二','三','四','五','六'][day];
-   const rows=sliceWindow($('weekdayWindow').value).filter(r=>{const [yy,mm,dd]=r.date.split('-').map(Number);return new Date(yy,mm-1,dd).getDay()===day;});
+   const matchesDay=r=>new Date(r.date+'T12:00:00Z').getUTCDay()===day;
+   const rows=sliceWindow($('weekdayWindow').value).filter(matchesDay);
+   const same=data.filter(matchesDay),last=Array(40).fill(-1);
+   same.forEach((r,i)=>{for(const n of r.nums)last[n]=i;});
+   const gapText=n=>last[n]<0?'從未開出':(same.length-1-last[n])+' 週';
+   const info=rows.length?'<p class="wk-tip">截至 '+same.at(-1).date.replaceAll('-','/')+'，只計有開獎的'+$('weekdayLabel').textContent+'。未開週數回查全部紀錄，最近一次有開為 0 週。</p>':'';
+   if(!['1m','3m','6m'].includes($('weekdayWindow').value)){
    const c=counts(rows),ranked=Array.from({length:39},(_,i)=>i+1).sort((a,b)=>c[b]-c[a]||a-b);
    const total=ranked.length,max=Math.ceil(total/10);
    weekdayPager.page=Math.max(0,Math.min(weekdayPager.page,max-1));
    const current=ranked.slice(weekdayPager.page*10,weekdayPager.page*10+10);
-   const all=data,el=$('weekdayResults');
-   el.innerHTML='<p class="muted">同星期歷史開獎 '+rows.length+' 期 · 共 39 名，每頁 10 名（比例＝該號碼出現次數 ÷ 同星期歷史期數）</p>'+
+   const el=$('weekdayResults');
+   el.innerHTML='<p class="muted">同星期歷史開獎 '+rows.length+' 期 · 共 39 名，每頁 10 名（比例＝該號碼出現次數 ÷ 同星期歷史期數）</p>'+info+
      (rows.length?'<div class="weekday-list">'+current.map((n,i)=>{
-       const lastIndex=all.findLastIndex?all.findLastIndex(r=>r.nums.includes(n)):(()=>{for(let j=all.length-1;j>=0;j--)if(all[j].nums.includes(n))return j;return -1;})();
-       const gap=lastIndex<0?'無紀錄':(all.length-1-lastIndex)+' 期';
-       return '<div class="weekday-item"><small>第 '+(weekdayPager.page*10+i+1)+' 名</small><div class="ball">'+fmt(n)+'</div><b>出現 '+c[n]+' 次</b><span class="weekday-percent">開出比例 '+(c[n]/rows.length*100).toFixed(1)+'%</span></div>';
+       return '<div class="weekday-item"><small>第 '+(weekdayPager.page*10+i+1)+' 名</small><div class="ball">'+fmt(n)+'</div><b>出現 '+c[n]+' 次</b><span class="weekday-percent">開出比例 '+(c[n]/rows.length*100).toFixed(1)+'%</span><span class="weekday-percent">'+(last[n]<0?'從未開出':'未開 '+gapText(n))+'</span></div>';
      }).join('')+'</div>':'<p>所選星期沒有可統計的開獎紀錄。</p>');
    if(rows.length)pages(el,total,weekdayPager,renderWeekdayPreview);
+     return;
+   }
+   const el=$('weekdayResults');
+   if(!rows.length){el.innerHTML='<p>所選星期沒有可統計的開獎紀錄。</p>';return;}
+   const c=counts(rows),map=new Map();
+   for(let n=1;n<=39;n++){
+     if(!map.has(c[n]))map.set(c[n],[]);
+     map.get(c[n]).push(n);
+   }
+   const groups=[...map].sort((a,b)=>b[0]-a[0]);
+   weekdayPager.page=Math.max(0,Math.min(weekdayPager.page,Math.ceil(groups.length/10)-1));
+   const key=[day,$('weekdayWindow').value,weekdayPager.page,data.at(-1)?.date].join('/');
+   const open=el.dataset.weekKey===key?new Set([...el.querySelectorAll('details[open]')].map(x=>x.dataset.times)):new Set();
+   el.dataset.weekKey=key;
+
+   const result=groups.slice(weekdayPager.page*10,weekdayPager.page*10+10).map(([times,nums])=>{
+     const numbers=nums.map(n=>'<span class="ball">'+fmt(n)+'</span>').join(' ');
+     const lines=nums.map(n=>{
+       const idx=last[n];
+       return '<div class="wk-line"><b>'+fmt(n)+'</b><span>'+(idx<0?'無紀錄':same[idx].date.replaceAll('-','/'))+'</span><span>'+gapText(n)+'</span></div>';
+     }).join('');
+     return `<details class="wk-group" data-times="${times}" ${open.has(String(times))?'open':''}><summary><span class="wk-label">出現 ${times} 次</span><span class="wk-nums">${numbers}</span></summary>
+     <div class="wk-detail"><div>共 ${nums.length} 顆｜每顆同星期開出比例 ${(100*times/rows.length).toFixed(1)}%</div>
+     <div class="wk-line wk-head"><span>號碼</span><span>同星期最近開出</span><span>未開週數</span></div>${lines}</div></details>`;
+   });
+   el.innerHTML=`<p class="muted">${$('weekdayLabel').textContent}共 ${rows.length} 期 · 39 顆號碼分成 ${groups.length} 組</p><p class="wk-tip">點選任一列，查看開出比例、同星期最近開出日及未開週數。</p>`+info+result.join('');
+   if(groups.length>10)pages(el,groups.length,weekdayPager,renderWeekdayPreview);
  }
  ['weekdayDate','weekdayWindow'].forEach(id=>$(id).addEventListener('change',()=>{weekdayPager.page=0;renderWeekdayPreview();}));
  function windowMonths(n){const last=data.at(-1)?.date;if(!last)return [];const [y,m,d]=last.split('-').map(Number);const start=new Date(y,m-1-n,d);return data.filter(r=>new Date(r.date+'T12:00:00')>=start);}
@@ -670,7 +807,15 @@ function scheduledOfficialCheck(){
  for(const id of ['heatDay','heatPairWindow','heatWindowA','heatWindowB'])$(id).addEventListener('change',()=>{state.heat.page=0;renderHeat();});
  const originalWeekday=renderWeekday;
  renderWeekday=renderWeekdayPreview;
- renderSkewer=function(){renderTopPreview();renderCustomPreview();renderZeroPreview();};
+ renderSkewer=function(){
+   const identity=d=>[d.closest('#skewerCustomResults')?'custom':'top',d.closest('[data-draw]')?.dataset.draw||'',d.dataset.group].join('/');
+   const expanded=new Map(Array.from(document.querySelectorAll('details.rh[open]'),d=>[identity(d),d.querySelector('.rh-list').scrollTop]));
+   renderTopPreview();renderCustomPreview();renderZeroPreview();
+   if(expanded.size)for(const d of document.querySelectorAll('details.rh')){
+     const id=identity(d);
+     if(expanded.has(id)){d.open=true;d.querySelector('.rh-list').scrollTop=expanded.get(id);}
+   }
+ };
  renderSkewerCustom=renderCustomPreview;
  renderSkewerZero=function(){state.zero.page=0;renderZeroPreview();};
  const oldSetSize=setSkewerLookupSize;
@@ -713,7 +858,7 @@ function aiPick(rows){
  scores.push({n,score}); }
  const pairs=new Map();for(const r of year)for(const a of r.nums)for(const b of r.nums)if(a<b){const k=a*40+b;pairs.set(k,(pairs.get(k)||0)+1);}
  const chosen=[];while(chosen.length<5){const ranked=scores.filter(r=>!chosen.includes(r.n)).map(r=>({...r,total:r.score+(chosen.length? .015*chosen.reduce((s,a)=>s+(pairs.get(Math.min(a,r.n)*40+Math.max(a,r.n))||0)/Math.max(1,year.length),0)/chosen.length:0)})).sort((a,b)=>b.total-a.total||a.n-b.n);chosen.push(ranked[0].n);}
- return {target,source:latest.date,chosen:chosen.sort((a,b)=>a-b)};
+ return {target,source:latest.date,chosen};
 }
 
 (function(){function renderAI(){const p=aiPick(data);if(!p)return; $('aiDate').textContent='預測開獎日期：'+p.target+'（星期'+ '日一二三四五六'[new Date(p.target+'T12:00:00Z').getUTCDay()]+'）';$('aiBalls').innerHTML=balls(p.chosen,true);$('aiSource').textContent='資料截至 '+p.source+'｜歷史統計選號，僅供研究參考。';}const old=updateStats;updateStats=function(){old();renderAI();};renderAI();})();
@@ -750,7 +895,7 @@ let cachedRows,cachedLast,cachedLen,cachedModel;function getModel(rows){if(cache
 // Conservative gate: Bonferroni Hoeffding bound for 30 held-out candidates, plus validation support.
 function accepted(r){return r.v.d>=30&&r.v.p>base&&r.t.d>=30&&r.t.p>base&&Math.exp(-2*r.t.d*(r.t.p-base)**2)<.05/30;}
 function signals(rows,rules,k){return rules.filter(r=>r.k>=k&&rows.length+k-1-r.k>=0&&r.a.every(a=>rows[rows.length+k-1-r.k].nums.includes(a)));}
-function forecast(rows,k,rules){const recent=rows.slice(-78),scores=N().map(n=>({n,s:(recent.filter(r=>r.nums.includes(n)).length+20*base)/(recent.length+20)}));for(const r of signals(rows,rules.filter(accepted),k))scores[r.b-1].s+=Math.min(.03,(r.t.p-base)*.15);return scores.sort((a,b)=>b.s-a.s||a.n-b.n).slice(0,5).map(r=>r.n).sort((a,b)=>a-b);}
+function forecast(rows,k,rules,keepRank=false){const recent=rows.slice(-78),scores=N().map(n=>({n,s:(recent.filter(r=>r.nums.includes(n)).length+20*base)/(recent.length+20)}));for(const r of signals(rows,rules.filter(accepted),k))scores[r.b-1].s+=Math.min(.03,(r.t.p-base)*.15);const pick=scores.sort((a,b)=>b.s-a.s||a.n-b.n).slice(0,5).map(r=>r.n);return keepRank?pick:pick.sort((a,b)=>a-b);}
 function dateAt(rows,k){let d=new Date(rows.at(-1).date+'T12:00:00Z');while(k){d.setUTCDate(d.getUTCDate()+1);if(d.getUTCDay())k--;}return d.toISOString().slice(0,10);}
 const view=document.documentElement.dataset.zview, root=document.getElementById('z2result');
 const names={add:'加減號',double:'雙號觸發',cycle:'週期雷達',gap:'遺漏週期',tails:'不同尾數熱門組合',calendar:'未來開獎日曆'};
@@ -815,4 +960,490 @@ if(['add','double','cycle','gap','tails'].includes(view)){ if(view==='cycle')$('
 return {scan,test,model,accepted,forecast,getModel,signals,dateAt,weekdayTails};})();
 
 const z2names={"calendar": "未來開獎日曆", "add": "加減號", "double": "雙號觸發", "cycle": "週期雷達", "gap": "遺漏週期", "tails": "🎱 不同尾數熱門組合"}; if(z2names[document.documentElement.dataset.zview]) $("z2title").textContent=z2names[document.documentElement.dataset.zview];
-const aiOriginal=aiPick;let ai2Enabled=false;aiPick=function(rows){const p=aiOriginal(rows);if(!p||!ai2Enabled)return p;const rules=Z2.getModel(rows);if(Z2.signals(rows,rules.filter(Z2.accepted),1).length)p.chosen=Z2.forecast(rows,1,rules);return p;};const aiButton=document.createElement('button');aiButton.textContent='執行 AI 2.0 規律驗證';aiButton.onclick=()=>{aiButton.disabled=true;aiButton.textContent='驗證中…';setTimeout(()=>{try{ai2Enabled=true;updateStats();aiButton.textContent='AI 2.0 已驗證（保留既有戰績）';}catch(e){aiButton.textContent='驗證失敗：'+e.message;}aiButton.disabled=false;},20);};$('aiPanel').appendChild(aiButton);</script><script>window.addEventListener("hashchange",()=>{const v=new URLSearchParams(location.hash.slice(1)).get("view");document.documentElement.dataset.zview=["ai","record","skewer","weekday","heat","chase","history","numbersheet","calendar","add","double","cycle","gap","tails","superrecord"].includes(v)?v:"home";window.scrollTo(0,0);});</script><script src="./cloud-sync.js"></script><script src="./super-ui.js?v=20261218-1"></script></body></html>
+const aiOriginal=aiPick;let ai2Enabled=false;aiPick=function(rows){const p=aiOriginal(rows);if(!p||!ai2Enabled)return p;const rules=Z2.getModel(rows);if(Z2.signals(rows,rules.filter(Z2.accepted),1).length)p.chosen=Z2.forecast(rows,1,rules,true);return p;};const aiButton=document.createElement('button');aiButton.textContent='執行 AI 2.0 規律驗證';aiButton.onclick=()=>{aiButton.disabled=true;aiButton.textContent='驗證中…';setTimeout(()=>{try{ai2Enabled=true;updateStats();aiButton.textContent='AI 2.0 已驗證（保留既有戰績）';}catch(e){aiButton.textContent='驗證失敗：'+e.message;}aiButton.disabled=false;},20);};$('aiPanel').appendChild(aiButton);</script><script>window.addEventListener("hashchange",()=>{const v=new URLSearchParams(location.hash.slice(1)).get("view");document.documentElement.dataset.zview=["ai","record","skewer","weekday","heat","chase","history","numbersheet","calendar","add","double","cycle","gap","tails","superrecord"].includes(v)?v:"home";window.scrollTo(0,0);});</script><style>
+html[data-record-tab] main.wrap{display:none!important}
+#record-tab{max-width:780px;margin:16px auto;padding:0 10px 24px;min-width:0;color:#23334b}
+#record-tab h1{margin:14px 0;background:linear-gradient(110deg,#a11919,#c54923);padding:13px;color:#fff;border-radius:13px;font-size:clamp(20px,5vw,28px)}
+#record-tab .rec-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+#record-tab .rec-links a,.rec-launch{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:10px;font-weight:bold;text-decoration:none;font-size:16px;min-height:44px;color:#165796;background:white;border:1px solid #aec9e2}
+.rec-launch{margin:12px 0;width:100%;border-color:#e2b15c;color:#892015!important;background:linear-gradient(120deg,#fff9eb,#ffedbc);justify-content:space-between}
+.rec-launch:after{content:'↗';font-size:19px}
+#record-tab .rec-key{font-size:14px;margin:9px 2px;color:#69421a}
+#record-tab #ta-panel{padding:10px}
+#record-tab .z-ai-compact,#record-tab .z-ai-compact th,#record-tab .z-ai-compact td{background:#fff;color:#263953}
+#record-tab .z-ai-compact th{background:#fff1d6}
+#record-tab .z-ai-compact .rec-points td{font-size:13px!important;padding:3px 2px 10px!important;color:#645748;white-space:normal!important;border-bottom:1px solid #e8d4ad}
+.z-ai-compact td .rec-label{display:block;color:#616972;font-weight:600;font-size:11px;line-height:1.5;margin:2px 0 3px}
+.z-ai-compact td .rec-label.actual{margin-top:7px;color:#85560a}
+.z-ai-compact td .z-ai-balls.rec-draw .z-ai-num{background:radial-gradient(circle at 36% 18%,#fff59c 1%,#ffdf17 45%,#ffbd00 100%)!important;box-shadow:inset 0 -2px 2px #db840025;color:#543000!important;-webkit-text-fill-color:#543000!important;border:1px solid #e7a900}
+.z-ai-compact .rec-pending{display:block;padding:6px 0 2px;font-size:12px;color:#70685b}
+.z-ai-compact .rec-tails{display:block;margin:6px 0;font-size:12px;color:#69421a;white-space:normal}
+.z-ai-compact .z-ai-balls{flex-wrap:nowrap}
+#record-tab #method-inside{padding:10px 6px}
+#record-tab .z-ai-compact td,#record-tab .z-ai-compact th{vertical-align:middle}
+@media(max-width:400px){#record-tab{padding:0 6px 14px}.z-ai-compact .z-ai-balls{gap:2px!important}.z-ai-compact td .z-ai-num{font-size:clamp(11px,3.6vw,14px)!important}}
+</style>
+<script>
+window.drawUI=(()=>{
+ const pad=n=>String(n).padStart(2,'0');
+ const valid=a=>Array.isArray(a)&&a.length===5&&new Set(a).size===5&&a.every(x=>Number.isInteger(x)&&x>0&&x<=39);
+ function actualHTML(date,nums){
+  const a=valid(nums)?nums:data.find(r=>r.date===date)?.nums;
+  if(!valid(a))return '<span class="rec-pending">'+(date<new Date(Date.now()+28800000).toISOString().slice(0,10)?'等待獎號同步':'待開獎')+'</span>';
+  return '<span class="rec-label actual">開獎</span><div class="z-ai-balls rec-draw">'+a.slice().sort((a,b)=>a-b).map(n=>'<span class="z-ai-num">'+pad(n)+'</span>').join('')+'</div>';
+ }
+ function attach(cell,date,nums,missing=false){
+  if(!missing)cell.insertAdjacentHTML('afterbegin','<span class="rec-label">預測</span>');
+  cell.insertAdjacentHTML('beforeend',actualHTML(date,nums));
+ }
+ function line(date,pick,actual,hits,tail=false,score=null,tails=null){
+  const match=tail?(tails||[...new Set((actual||[]).map(n=>n%10))].sort()):(actual||[]);
+  const label=tail?'預測尾數':'預測';
+  const balls=pick.map(n=>'<span class="z-ai-num'+(match.includes(n)?' hit':'')+'">'+(tail?n:pad(n))+'</span>').join('');
+  const result=Number.isInteger(hits)?hits+(tail?'尾':'顆'):'待對獎';
+  const note=tail&&match.length?'<span class="rec-tails">開出尾數 '+match.join('・')+'</span>':'';
+  const points=Number.isFinite(score)?'<tr class="rec-points"><td colspan="3">本期 '+(score>0?'+':'')+score.toLocaleString('zh-TW')+' 分</td></tr>':'';
+  return '<tr><td><time datetime="'+date+'">'+date.slice(0,4)+'<br>'+date.slice(5).replace('-','/')+'</time></td><td><span class="rec-label">'+label+'</span><div class="z-ai-balls">'+balls+'</div>'+actualHTML(date,actual)+note+'</td><td>'+result+'</td></tr>'+points;
+ }
+ function table(lines){return lines?'<div class="z-ai-compact-wrap"><table class="z-ai-compact"><thead><tr><th>日期</th><th>預測與開獎</th><th>命中</th></tr></thead><tbody>'+lines+'</tbody></table></div>':''}
+ function link(view,title,mode){
+  const a=document.createElement('a');a.className='rec-launch';a.textContent='🏆 '+title;
+  a.href='?view='+view+'&record='+mode+'#view='+view;a.target='_blank';a.rel='noopener';return a;
+ }
+ function mount(box,view,title){
+  const main=document.createElement('main');main.id='record-tab';
+  const row='<div class="rec-links"><a href="?view=home#view=home">🏠 回首頁</a><a href="?view='+view+'#view='+view+'">回到分析</a></div>';
+  main.innerHTML=row+'<h1>🏆 '+title+'</h1><div class="rec-key">紅球表示預測命中，亮黃球為當期開獎號碼。</div>'+row;
+  main.lastElementChild.before(box);
+  document.querySelector('main.wrap').after(main);document.documentElement.dataset.recordTab=view;
+  document.title=title+'｜摘星怪';
+ }
+ return {attach,line,table,link,mount};
+})();
+</script>
+<script src="./cloud-sync.js?v=records23"></script><script src="./super-ui.js?v=records23"></script><style>
+#ta-home,#ta-panel{margin:12px 8px 4px;padding:12px 8px;text-align:center;background:white;border:1px solid #ead2a3;border-radius:12px;color:#532918;line-height:1.55;min-width:0}
+#ta-panel{margin:12px 0 18px}
+.ta-meta{font-size:14px;color:#765134;margin:5px 0}
+.ta-balls{display:flex;justify-content:center;gap:7px;margin:7px 0}
+.ta-balls b{display:grid;place-items:center;width:clamp(29px,9vw,40px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff1bb,#ffd16b);border:1px solid #e9ac44;color:#78360c;font-size:19px}
+.ta-balls b.ta-hit{color:white;background:#bd2820;border-color:#ac201a}
+#ta-panel details{margin-top:10px;border-top:1px solid #ecdabb}
+#ta-panel summary{padding:11px 4px;color:#1456a2;font-weight:700;cursor:pointer}
+#ta-panel small{display:block;text-align:left;color:#605446;font-size:13px}
+.ta-row{padding:12px 0;border-top:1px solid #e6eaf0;font-size:14px}
+.ta-row .ta-head{display:flex;justify-content:space-between;background:none!important;color:#24374b!important;font-weight:700;padding:0 5px;box-shadow:none}
+.ta-row .ta-head strong{color:#ab291c}
+.ta-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;font-size:14px}
+.ta-pager button{background:white!important;color:#1456a2!important;-webkit-text-fill-color:#1456a2!important;border:1px solid #9dbbe2;padding:8px;border-radius:8px}
+.ta-pager button:disabled{opacity:.45}
+</style>
+<script>
+(()=>{
+'use strict';
+function tailPickFor(rows,target){
+ const day=new Date(target+'T12:00:00Z').getUTCDay();
+ const all=Array(10).fill(0),same=all.slice();
+ let total=0,samples=0;
+ for(const r of rows){
+  if(r.date>=target)continue;
+  const match=new Date(r.date+'T12:00:00Z').getUTCDay()===day;
+  total++;if(match)samples++;
+  for(const t of new Set(r.nums.map(x=>x%10))){all[t]++;if(match)same[t]++;}
+ }
+ if(!samples||!total)return null;
+ const rank=all.map((n,t)=>({t,score:55*same[t]*total+45*n*samples}))
+  .sort((a,b)=>b.score-a.score||same[b.t]-same[a.t]||a.t-b.t);
+ return {target,source:rows.at(-1).date,chosen:rank.slice(0,5).map(x=>x.t).sort((a,b)=>a-b),samples,total,model:'tails-55-45-v1'};
+}
+const view=document.documentElement.dataset.zview;
+if(!['home','tails'].includes(view)||new URLSearchParams(location.search).get('record')==='method')return;
+const by=id=>document.getElementById(id);
+const home=view==='home',box=document.createElement('div');
+box.id=home?'ta-home':'ta-panel';
+box.innerHTML='<strong>🎯 AI 尾數選號</strong><div id="ta-current" aria-live="polite"></div><div class="ta-meta">同星期 55% ＋ 全部歷史 45%</div>';
+if(home){
+ by('home-tails-summary').after(box);
+ box.insertAdjacentHTML('afterend','<a class="zfollow" href="?view=tails&record=1#view=tails" target="_blank" rel="noopener">🏆 AI 尾數歷史戰績</a>');
+}else{
+ by('z2title').after(box);
+ box.insertAdjacentHTML('beforeend','<small>預測下一期的 5 個不同尾數。按各尾數在同星期及全部歷史的出現率加權排名，與下方歷史組合查詢分開。每尾每期只算一次，例如 08、18 都算 8 尾。歷史統計不代表未來中獎機率。</small><details id="ta-details"><summary>🏆 AI 尾數歷史戰績</summary><div id="ta-results"></div><div class="ta-pager"><button type="button" id="ta-prev">上一頁</button><div id="ta-pages"></div><button type="button" id="ta-next">下一頁</button><button type="button" id="ta-end">末頁</button></div></details>');
+ const separate=new URLSearchParams(location.search).get('record')==='1';
+ if(separate){
+  const container=by('ta-details');
+  container.querySelector('summary').remove();
+  container.replaceWith(...container.children);
+  window.drawUI.mount(box,'tails','AI 尾數戰績');
+ }else{
+  by('ta-details').hidden=true;
+  by('ta-details').before(window.drawUI.link('tails','AI 尾數戰績','1'));
+ }
+ by('ta-prev').onclick=()=>{page--;render()};
+ by('ta-next').onclick=()=>{page++;render()};
+ by('ta-end').onclick=()=>{page=Infinity;render()};
+}
+let page=0,records=null,busy=false,failed=false,cacheKey='',preview=null;
+const valid=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=9);
+const balls=(a,b=[])=>'<div class="ta-balls">'+a.map(t=>'<b class="'+(b.includes(t)?'ta-hit':'')+'">'+t+'</b>').join('')+'</div>';
+function render(){
+ const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+ const next=data.length?Z2.dateAt(data,1):today;
+ const list=records||[];
+ const saved=list.find(r=>!r.actual&&r.target>=today&&r.target>=next);
+ const key=next+'/'+data.length;
+ if(key!==cacheKey){preview=data.length?tailPickFor(data,next):null;cacheKey=key;}
+ const p=saved||(next>=today&&Date.now()<Date.parse(next+'T20:00:00+08:00')?preview:null);
+ const status=saved?(failed?'上次同步已保存':'雲端已保存'):'試算，未列入戰績';
+ by('ta-current').innerHTML=(p?'<div class="ta-meta">'+p.target+' 星期'+'日一二三四五六'[new Date(p.target+'T12:00:00Z').getUTCDay()]+'｜'+status+'</div>'+balls(p.chosen):'<div class="ta-meta">等待開獎或同步下一期</div>')+(failed?'<div class="ta-meta">雲端紀錄讀取失敗，稍後自動重試</div>':'');
+ if(home||by('ta-details')?.hidden)return;
+ const done=list.filter(r=>r.actual),sum=done.reduce((n,r)=>n+r.hits,0),max=Math.max(1,Math.ceil(list.length/10));
+ page=Math.max(0,Math.min(page,max-1));
+ by('ta-results').innerHTML=(done.length?'<strong>已對獎 '+done.length+' 期｜平均命中 '+(sum/done.length).toFixed(2)+' 尾</strong><div class="ta-meta">最高命中 '+Math.max(...done.map(r=>r.hits))+' 尾｜五尾全中 '+done.filter(r=>r.hits===5).length+' 期</div>':'')+
+ (list.length?'<small>只統計啟用後實際保存並完成對獎的期數。</small>':failed?'無法讀取紀錄':records?'目前沒有已保存的尾數預測。':'讀取中…')+
+ window.drawUI.table(list.slice(page*10,page*10+10).map(r=>window.drawUI.line(r.target,r.chosen,r.drawNumbers,r.hits,true,null,r.actual)).join(''));
+ by('ta-pages').textContent=(page+1)+' / '+max;
+ by('ta-prev').disabled=!page;by('ta-next').disabled=by('ta-end').disabled=page===max-1;
+}
+async function get(root){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);
+ try{
+  const res=await fetch(root+'ai_super_history.json?v='+Date.now(),{cache:'no-store',signal:c.signal});
+  if(!res.ok)throw Error();
+  const file=await res.json(),rows=file.tailRecords??[];
+  if(!Array.isArray(file.records)||!Array.isArray(rows)||!rows.every(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.target)&&valid(r.chosen)&&r.chosen.length===5&&(!r.actual||(valid(r.actual)&&r.actual.length>=1&&r.actual.length<=5&&r.hits===r.chosen.filter(t=>r.actual.includes(t)).length))))throw Error();
+  return rows.sort((a,b)=>b.target.localeCompare(a.target));
+ }finally{clearTimeout(timer)}
+}
+async function sync(){
+ if(busy)return;
+ busy=true;
+ try{
+  const results=await Promise.allSettled(['./','https://raw.githubusercontent.com/jason2222db/zhaixingguai539/main/'].map(get));
+  const ok=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  failed=!ok.length;
+  const rank=a=>a.length*2+a.filter(r=>r.actual).length;
+  for(const a of ok)if(!records||rank(a)>=rank(records))records=a;
+  render();
+ }finally{busy=false}
+}
+const before=updateStats;
+updateStats=function(...args){try{return before.apply(this,args)}finally{render()}};
+render();sync();setInterval(sync,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+window.addEventListener('pageshow',sync);
+})();
+</script>
+<style>
+#pk-home .pk-label,#pk-home .super-card>strong{display:block;text-align:center;font-size:17px;font-weight:800;padding:10px 0 2px;background:none;color:#155389}
+#pk-home .super-card>strong{color:#935313}
+#pk-home .super-card{margin:10px 10px 0;border:0;border-top:1px solid #e9ce94;border-radius:0;background:none;padding:0}
+#pk-home .zsummary-meta,#pk-home #super-meta{font-size:13px;line-height:1.55;margin:4px 6px 8px}
+#aiPanel .super-bottom{margin:0 0 14px;padding:12px 6px}
+#aiPanel .super-bottom h2{font-size:22px}
+#aiPanel .duel-team span{font-size:clamp(13px,3.8vw,18px)}
+#aiPanel .duel-team strong{font-size:clamp(16px,4.6vw,30px)}
+#aiPanel .pk-link,.pk-nav button{display:block;margin:10px 0 0;text-align:center;border:1px solid #b4cce6;border-radius:10px;background:white!important;color:#134e89!important;-webkit-text-fill-color:#134e89!important;padding:11px 6px;font-weight:700;text-decoration:none;font-size:15px}
+#aiPanel .pk-link{margin-bottom:16px}
+#pk-picks{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.pk-team{padding:12px 4px;border:1px solid #bccfe3;border-radius:14px;background:#f1f7ff;text-align:center;color:#124772}
+.pk-team:last-child{background:#fff4d9;border-color:#e4c58e;color:#88520c}
+.pk-team h3{margin:0;color:inherit;font-size:18px}
+.pk-team p{font-size:13px;line-height:1.5;margin:6px 0}
+.pk-numbers{display:flex;gap:clamp(3px,1.4vw,9px);justify-content:center}
+.pk-numbers b{background:linear-gradient(#fff4cc,#ffca62);border:1px solid #e4ae42;border-radius:50%;color:#852b14;display:grid;place-items:center;width:clamp(29px,9vw,44px);aspect-ratio:1;font-size:clamp(16px,5vw,22px)}
+.pk-team:first-child b{background:linear-gradient(#fff,#c3e2ff);border-color:#9cc6e9;color:#10497d}
+#aiPanel .pk-how{margin:15px 0 0;color:#4e432e;line-height:1.6}
+.pk-how summary{cursor:pointer;font-weight:bold;color:#165586}
+.pk-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pk-nav button{flex:1;min-width:100px;margin:0}
+#pk-old,#pk-new{scroll-margin-top:12px}
+#pk-old h2,#pk-new h2{font-size:clamp(20px,5vw,28px);margin:5px 0 10px}
+#pk-old h2{color:#155389}
+#pk-new h2{color:#905210}
+html[data-zview=record] #pk-new[data-zpage=superrecord],html[data-zview=superrecord] [data-zgroup],html[data-zview=superrecord] #pk-old[data-zpage=record]{display:block!important}
+#pk-new{background:#fffcf5;border:2px solid #d7a346;padding:16px;border-radius:18px;margin:16px 0}
+#pk-old{border-color:#95bde5!important;background:#f7fbff}
+#pk-old .z-score-total{background:#e7f3ff;border-color:#95bde5}
+@media(min-width:800px){#pk-picks{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#aiPanel{padding:10px!important}}
+</style>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const anchor=el('pk-home'),panel=el('aiPanel'),record=el('aiHistoryRows').closest('[data-zpage="record"]');
+ const newer=el('super-history')?.closest('[data-zpage="superrecord"]');
+ const superCard=el('super-balls')?.closest('.super-card');
+ const duel=el('duel-old')?.closest('.super-bottom');
+ if(!superCard||!duel||!newer)return;
+ superCard.querySelector('a.zfollow')?.remove();
+ superCard.querySelector('strong').textContent='AI 3.0';
+ anchor.querySelector('a.zfollow').before(superCard);
+ const oldTitle=panel.querySelector('h2');
+ oldTitle.textContent='AI 選號（2.5）';
+ duel.querySelector('h2').textContent='🏆 AI 選號 PK';
+ duel.querySelector('small').textContent='各自累積的虛擬分數，兩邊起算日期不同。紅圈為各自前兩名。';
+ const link=document.createElement('a');
+ link.href='?view=record#view=record';link.target='_blank';link.rel='noopener';link.className='pk-link';link.textContent='查看雙方歷史戰績';
+ panel.prepend(duel,link);
+ const picks=document.createElement('div');picks.id='pk-picks';
+ link.after(picks);
+ const info=document.createElement('details');info.className='pk-how';
+ info.innerHTML='<summary>AI 選號模型與規律驗證</summary>';
+ const first=document.createElement('div');first.className='pk-team';
+ const second=document.createElement('div');second.className='pk-team';
+ picks.append(first,second);
+ const car=el('aiBalls').nextElementSibling;
+ first.append(oldTitle,el('aiDate'),el('aiBalls'));
+ if(car?.classList.contains('z-car-box'))first.append(car);
+ second.innerHTML='<h3>AI 3.0</h3><p id="pk-date"></p><div class="pk-numbers" id="pk-balls"></div><p id="pk-car"></p>';
+ for(const node of [...panel.children])if(![duel,link,picks].includes(node))info.append(node);
+ panel.append(info);
+ function reflect(){
+  el('pk-date').textContent=el('super-meta').textContent;
+  el('pk-balls').classList.toggle('rank-line',el('super-balls').classList.contains('rank-line'));
+  el('pk-balls').replaceChildren(...Array.from(el('super-balls').children,x=>{const b=document.createElement('b');b.textContent=x.textContent;if(x.dataset.place)b.dataset.place=x.dataset.place;return b;}));
+  el('pk-car').textContent=Array.from(el('super-car').childNodes,x=>x.textContent.trim()).join('　');
+ }
+ reflect();
+ const obs=new MutationObserver(reflect);
+ for(const id of ['super-meta','super-balls','super-car'])obs.observe(el(id),{subtree:true,childList:true,characterData:true});
+ record.id='pk-old';newer.id='pk-new';record.after(newer);
+ record.querySelector('h2').textContent='AI 選號（2.5）戰績';
+ newer.querySelector('h2').textContent='AI 3.0 戰績';
+ for(const section of [record,newer]){
+  const jump=document.createElement('div');jump.className='pk-nav';
+  for(const [block,name] of [[record,'AI 2.5'],[newer,'AI 3.0']]){
+   const b=document.createElement('button');b.type='button';
+   b.textContent=block===section?'● '+name:'前往 '+name;
+   if(block===section)b.setAttribute('aria-current','true');
+   b.onclick=()=>block.scrollIntoView({block:'start'});
+   jump.append(b);
+  }
+  section.prepend(jump);
+ }
+ if(document.documentElement.dataset.zview==='superrecord')requestAnimationFrame(()=>newer.scrollIntoView({block:'start'}));
+})();
+</script>
+<style>
+#method-box{margin:12px 0 16px;max-width:100%;min-width:0;color:#253648;line-height:1.55;text-align:left}
+#method-box button{min-height:42px;cursor:pointer;font-weight:700;line-height:1.4;font-family:inherit;box-shadow:none}
+#method-box #method-open{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:100%;margin:0;padding:11px 14px;background:linear-gradient(120deg,#fff9e6,#ffefc8)!important;color:#86271c!important;-webkit-text-fill-color:#86271c!important;border:1px solid #e0b15f;border-radius:11px;font-size:17px;font-weight:800}
+#method-open:after{content:"＋";font-size:18px}
+#method-open[aria-expanded=true]:after{content:"−"}
+#method-inside[hidden]{display:none!important}
+#method-inside{padding:10px 8px;background:white;border:1px solid #efd9b4;border-radius:12px;margin-top:7px;font-size:14px;overflow-wrap:anywhere}
+#method-box .mh-pick{text-align:center;color:#603d17;padding:10px 3px;background:#fff9eb;border-radius:10px}
+#method-box .mh-nums{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:9px 0}
+#method-box .mh-nums b{display:grid;place-items:center;border-radius:50%;width:clamp(30px,9vw,39px);aspect-ratio:1;background:radial-gradient(circle at 35% 20%,white,#fff1b8 50%,#ffc65f);color:#772807;border:1px solid #e4a237;font-size:clamp(16px,4.5vw,20px);font-weight:800;padding:0;line-height:1}
+#method-box .mh-nums b.mh-hit{background:#ba251c;color:white;-webkit-text-fill-color:white;border-color:#a91810}
+#method-box .mh-note{display:block;font-size:13px;color:#605848;margin:8px 0}
+#method-box .mh-stats{text-align:center;background:#eff5fc;color:#153f66;padding:10px 3px;border-radius:9px;margin:10px 0}
+#method-box .mh-stats strong{font-size:18px;display:block}
+#method-box .mh-row{padding:11px 3px;border-top:1px solid #e6dfd5;text-align:center}
+#method-box .mh-row>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-weight:700}
+#method-box .mh-row small{color:#586575;font-size:13px}
+#method-box .mh-pages{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#method-box .mh-pages button{padding:7px;background:white!important;border:1px solid #a0bddd;color:#105490!important;-webkit-text-fill-color:#105490!important;font-size:14px;font-weight:700;margin:0}
+#method-box .mh-pages button:disabled{opacity:.45}
+</style>
+<script>
+(()=>{
+'use strict';
+const view=document.documentElement.dataset.zview;
+const configs={
+ skewer:['串燒','近 626 期依雙號共同出現次數排名，依序取前 5 個不重複號碼。'],
+ weekday:['周公','近一個月與預測日同星期的熱門號碼，次數相同時小號優先。'],
+ heat:['周公熱度','預測日同星期，近 3 個月開出率減近 1 年開出率，取升溫前 5 名。'],
+ chase:['追號','近 626 期，依最近 10 期觸發的追號條件綜合排名。'],
+ add:['加減號','全部歷史，間隔 1～10 期的加減號規律前 5 名。'],
+ double:['雙號觸發','全部歷史，間隔 1～10 期的雙號觸發規律前 5 名。'],
+ cycle:['週期雷達','全部歷史，間隔 1～100 期的同號規律前 5 名。'],
+ gap:['遺漏週期','截至預測前一期，連續未開期數最長的 5 顆。'],
+ tails:['熱門尾數','全部歷史中，與下一期同星期最常共同開出的 5 個不同尾數。與 AI 尾數選號分開記錄。']
+};
+if(!Object.hasOwn(configs,view)&&view!=='home')return;
+const $id=id=>document.getElementById(id);
+const home=view==='home',tail=view==='tails',unit=tail?'尾':'顆';
+const box=document.createElement('div');
+let page=0,ledger=null,loading=false,failed=false,started=false,cache='',temp=null;
+if(!home){
+ const header=view==='skewer'?document.querySelector('[data-zpage="skewer"] .skewer-custom-head'):document.querySelector('[data-zpage="'+view+'"] h2')||$id('z2title');
+ if(!header)return;
+ box.id='method-box';
+ const title=configs[view][0]+'戰績';
+ const mode=new URLSearchParams(location.search).get('record');
+ if(mode!=='method'){
+  if(view!=='tails'||mode!=='1')header.after(window.drawUI.link(view,title,'method'));
+  return;
+ }
+ box.innerHTML='<div id="method-inside"><div id="method-now" aria-live="polite"></div><div class="mh-note">'+configs[view][1]+' 正式選號不受分析頁查詢條件影響。</div><div id="method-log"></div><div class="mh-pages" id="method-pages"><button type="button" id="mh-prev">上一頁</button><span id="mh-count"></span><button type="button" id="mh-next">下一頁</button><button type="button" id="mh-end">末頁</button></div></div>';
+ window.drawUI.mount(box,view,title);
+ $id('mh-prev').onclick=()=>{page--;render()};
+ $id('mh-next').onclick=()=>{page++;render()};
+ $id('mh-end').onclick=()=>{page=Infinity;render()};
+}
+function activeRank(rows,kind,max){
+ const positions=new Map(),keys=ns=>kind==='double'?ns.flatMap((a,j)=>ns.slice(j+1).map(b=>Math.min(a,b)+','+Math.max(a,b))):ns.map(String);
+ for(let i=0;i<rows.length;i++)for(const k of keys(rows[i].nums)){if(!positions.has(k))positions.set(k,[]);positions.get(k).push(i);}
+ const rules=[];
+ for(let k=1;k<=Math.min(max,rows.length-1);k++){
+ const triggers=keys(rows[rows.length-k].nums).sort((a,b)=>positions.get(a)[0]-positions.get(b)[0]);
+ for(const key of triggers){const a=Number(key),h=new Uint32Array(40);let d=0;
+ for(const i of positions.get(key)){if(i+k>=rows.length)break;d++;for(const b of rows[i+k].nums)h[b]++;}
+ if(d<10)continue;
+ for(let b=1;b<=39;b++){if((kind==='add'&&b===a)||(kind==='cycle'&&b!==a))continue;if(h[b]/d>=.15)rules.push({b,p:h[b]/d,d});}
+ }}
+ rules.sort((a,b)=>b.p-a.p||b.d-a.d);
+ return [...new Set(rules.map(r=>r.b))].slice(0,5);
+}
+function methodPicks(rows,target,only){
+ const out={},want=k=>!only||k===only;
+ const nums=()=>Array.from({length:39},(_,i)=>i+1);
+ const day=new Date(target+'T12:00:00Z').getUTCDay();
+ const weekday=r=>new Date(r.date+'T12:00:00Z').getUTCDay()===day;
+ const since=m=>{
+  const d=new Date(rows.at(-1).date+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()-m);
+  const start=d.toISOString().slice(0,10);
+  return rows.filter(r=>r.date>=start&&weekday(r));
+ };
+ const freq=h=>{const a=Array(40).fill(0);for(const r of h)for(const n of r.nums)a[n]++;return a;};
+ if(want('weekday')){
+  const c=freq(since(1));
+  out.weekday=nums().filter(n=>c[n]).sort((a,b)=>c[b]-c[a]||a-b).slice(0,5);
+ }
+ if(want('heat')){
+  const a=since(3),b=since(12),x=freq(a),y=freq(b);
+  const change=n=>100*(x[n]/a.length-y[n]/b.length);
+  out.heat=a.length&&b.length?nums().sort((n,m)=>change(m)-change(n)||n-m).slice(0,5):[];
+ }
+ if(want('skewer')){
+  const pairs=new Map();
+  for(const r of rows.slice(-626)){
+   const ns=r.nums.slice().sort((a,b)=>a-b);
+   for(let i=0;i<ns.length;i++)for(const b of ns.slice(i+1)){
+    const key=ns[i]*40+b;pairs.set(key,(pairs.get(key)||0)+1);
+   }
+  }
+  const best=[...pairs].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  out.skewer=[...new Set(best.flatMap(([k])=>[Math.floor(k/40),k%40]))].slice(0,5);
+ }
+ if(want('chase')){
+  const cr=rows.slice(-626),prior=cr.slice(0,-1),base=freq(prior).map(v=>v/prior.length),events=[];
+  for(let lag=1;lag<=Math.min(10,cr.length);lag++)for(const trigger of cr.at(-lag).nums){
+   const c=Array(40).fill(0);let d=0;
+   for(let i=0;i+lag<prior.length;i++)if(prior[i].nums.includes(trigger)){d++;for(const n of prior[i+lag].nums)c[n]++;}
+   if(d>=20)events.push({d,c});
+  }
+  out.chase=nums().filter(n=>events.some(e=>e.c[n]/e.d>=.15)).map(n=>({n,s:events.reduce((s,e)=>s+((e.c[n]+30*base[n])/(e.d+30)-base[n]),0)/events.length})).sort((a,b)=>b.s-a.s||a.n-b.n).slice(0,5).map(r=>r.n);
+ }
+ for(const k of ['add','double','cycle'])if(want(k))out[k]=activeRank(rows,k,k==='cycle'?100:10);
+ if(want('gap')){
+  const last=Array(40).fill(-1);
+  rows.forEach((r,i)=>{for(const n of r.nums)last[n]=i;});
+  out.gap=nums().sort((a,b)=>last[a]-last[b]||a-b).slice(0,5);
+ }
+ if(want('tails')){
+  const hits=new Map();
+  for(const r of rows)if(weekday(r)){
+   const t=[...new Set(r.nums.map(n=>n%10))].sort().join('');
+   if(t.length===5)hits.set(t,(hits.get(t)||0)+1);
+  }
+  const first=[...hits].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+  out.tails=first?Array.from(first[0],Number):[];
+ }
+ return out;
+}
+
+const digits=n=>tail?String(n):String(n).padStart(2,'0');
+const points=n=>(n>0?'+':'')+n.toLocaleString('zh-TW');
+function ballsFor(ns,a=[]){
+ return '<div class="mh-nums">'+ns.map(n=>'<b class="'+(a.includes(n)?'mh-hit':'')+'">'+digits(n)+'</b>').join('')+'</div>';
+}
+function render(){
+ if(!data.length||(!home&&$id('method-inside').hidden))return;
+ const next=Z2.dateAt(data,1),today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+ const open=(ledger||[]).find(r=>!r.actual&&r.target>=today&&r.target>=next);
+ if(home){
+  if(!open)return;
+  for(const k of ['weekday','chase','add','double','cycle','gap']){
+   const ns=open.picks[k],out=$id('home-'+k+'-balls');
+   if(!ns||!out)continue;
+   const children=Array.from(out.querySelectorAll('span'),s=>Number(s.textContent));
+   if(children.join()!=ns.join())out.replaceChildren(...ns.map(n=>{const s=document.createElement('span');s.textContent=digits(n);return s}));
+   const label=$id('home-'+k+'-meta');
+   const caption=open.target+'｜'+(k==='weekday'?'星期'+'日一二三四五六'[new Date(open.target+'T12:00:00Z').getUTCDay()]+'｜':'')+'雲端已保存';if(label&&label.textContent!==caption)label.textContent=caption;
+  }
+  return;
+ }
+ const saved=open?.picks[view],target=saved?open.target:next;
+ const canPreview=!saved&&target>=today&&Date.now()<Date.parse(target+'T20:00:00+08:00');
+ const key=target+':'+data.length;
+ if(canPreview&&cache!==key){temp=methodPicks(data,target,view)[view];cache=key;}
+ const current=saved||(canPreview?temp:null);
+ const tag=saved?(failed?'上次同步已保存':'雲端已保存'):'試算，未列入戰績';
+ const latest=current?.length===5?'<strong>'+target+'｜'+tag+'</strong>'+ballsFor(current):!started?'正在同步選號…':canPreview?'符合規則的號碼不足 5 個，本期不計分。':'等待最新開獎或下一期選號';
+ $id('method-now').innerHTML='<div class="mh-pick">'+latest+'</div>'+(failed?'<div class="mh-note">讀取雲端失敗，將自動重試。</div>':'');
+ const all=(ledger||[]).filter(r=>r.picks[view]),done=all.filter(r=>r.results?.[view]);
+ const hits=done.map(r=>r.results[view].hits);
+ const max=Math.max(1,Math.ceil(all.length/10));
+ page=Math.min(max-1,Math.max(0,page));
+ const total=done.reduce((n,r)=>n+(r.results[view].score||0),0);
+ const score=tail?'五尾全中 '+hits.filter(x=>x===5).length+' 期':'累積 '+points(total)+' 分';
+ const stats=done.length?'<div class="mh-stats"><strong>'+score+'</strong>已對獎 '+done.length+' 期｜平均命中 '+(hits.reduce((a,b)=>a+b,0)/done.length).toFixed(2)+' '+unit+'<br>最高命中 '+Math.max(...hits)+' '+unit+'｜至少中 2 '+unit+' '+(hits.filter(n=>n>=2).length*100/done.length).toFixed(1)+'%</div>':'';
+ const head=all.length?'<div class="mh-note">紅球表示命中。'+(tail?'同尾只計一次。':'沿用 AI 五顆虛擬計分，不含坐車。')+'</div>':!started?'讀取紀錄中…':failed?'暫時無法載入戰績。':'尚無正式紀錄。從更新後首次成功保存開始計算。';
+ const list=window.drawUI.table(all.slice(page*10,page*10+10).map(r=>{
+  const res=r.results?.[view];
+  return window.drawUI.line(r.target,r.picks[view],r.actual,res?.hits,tail,res?.score);
+ }).join(''));
+ $id('method-log').innerHTML=stats+head+list;
+ $id('method-pages').style.display=all.length>10?'flex':'none';
+ $id('mh-count').textContent=(page+1)+' / '+max;
+ $id('mh-prev').disabled=page===0;$id('mh-next').disabled=$id('mh-end').disabled=page===max-1;
+}
+const valid=(a,t=false)=>Array.isArray(a)&&a.length===5&&new Set(a).size===5&&a.every(n=>Number.isInteger(n)&&n>=(t?0:1)&&n<=(t?9:39));
+async function load(root){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{
+  const res=await fetch(root+'ai_super_history.json?v='+Date.now(),{cache:'no-store',signal:c.signal});if(!res.ok)throw Error();
+  const file=await res.json(),list=file.sectionRecords??[];
+  if(!Array.isArray(file.records)||!Array.isArray(list))throw Error();
+  for(const r of list){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(r.target)||!r.picks||r.actual&&!valid(r.actual))throw Error();
+   for(const [k,a] of Object.entries(r.picks)){
+    if(!valid(a,k==='tails'))throw Error();
+    if(r.actual){
+     const hits=a.filter(n=>k==='tails'?r.actual.some(x=>x%10===n):r.actual.includes(n)).length;
+     if(r.results?.[k]?.hits!==hits||k!=='tails'&&!Number.isFinite(r.results[k].score))throw Error();
+    }
+   }
+  }
+  return list.sort((a,b)=>b.target.localeCompare(a.target));
+ }finally{clearTimeout(timer)}
+}
+async function sync(){
+ if(loading||(!home&&$id('method-inside').hidden))return;
+ loading=true;
+ let ok=false;
+ try{
+  await Promise.all(['./','https://raw.githubusercontent.com/jason2222db/zhaixingguai539/main/'].map(async base=>{
+   let list;try{list=await load(base)}catch{return}
+   ok=true;
+   const rank=a=>(a[0]?.target||'')+Number(!!a[0]?.actual);
+   if(!ledger||rank(list)>=rank(ledger)){ledger=list;started=true;failed=false;render()}
+  }));
+ }finally{started=true;failed=!ok;loading=false;render()}
+}
+if(!home)render();sync();
+setInterval(sync,60000);
+window.addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+if(home){
+ const observer=new MutationObserver(()=>render());
+ for(const k of ['weekday','chase','add','double','cycle','gap'])observer.observe($id('home-'+k+'-meta'),{childList:true});
+}else{
+ const original=updateStats;
+ updateStats=function(...args){try{return original.apply(this,args)}finally{render()}};
+}
+})();
+</script>
+</body></html>

@@ -9,7 +9,7 @@ const bottom=document.createElement('section');bottom.className='super-bottom';
 bottom.innerHTML='<h2>🏆 AI 巔峰對決</h2><div class="duel"><div class="duel-team team-blue"><span>AI 2.5</span><strong id="duel-old">—</strong></div><span class="duel-vs">VS</span><div class="duel-team team-gold"><span>AI 3.0</span><strong id="duel-new">—</strong></div></div><small>各自累積虛擬研究分數（起始期數不同）</small>';
 nav.append(bottom);
 const history=document.createElement('section');history.className='panel';history.dataset.zpage='superrecord';
-history.innerHTML='<h2>🏆 AI 3.0 歷史戰績</h2><p>雲端歷史紀錄｜紅色球號為命中號碼。</p><div class="z-score-total" id="super-history-total">等待雲端同步</div><p id="super-history-summary"></p><div class="z-ai-compact-wrap"><table class="z-ai-compact"><thead><tr><th>日期</th><th>AI選號</th><th>命中</th></tr></thead><tbody id="super-history"></tbody></table></div><div class="super-controls"><button id="super-prev">上一頁</button><span id="super-page"></span><button id="super-next">下一頁</button><button id="super-last">末頁</button></div><p class="muted" id="super-history-note">等待雲端資料。</p>';
+history.innerHTML='<h2>🏆 AI 3.0 歷史戰績</h2><p>紅球表示預測命中，亮黃球為當期開獎號碼。</p><div class="z-score-total" id="super-history-total">等待雲端同步</div><p id="super-history-summary"></p><div class="z-ai-compact-wrap"><table class="z-ai-compact"><thead><tr><th>日期</th><th>預測與開獎</th><th>命中</th></tr></thead><tbody id="super-history"></tbody></table></div><div class="super-controls"><button id="super-prev">上一頁</button><span id="super-page"></span><button id="super-next">下一頁</button><button id="super-last">末頁</button></div><p class="muted" id="super-history-note">等待雲端資料。</p>';
 el('zbackBottom').before(history);
 const style=document.createElement('style');
 style.textContent=`
@@ -39,6 +39,10 @@ function render(){
  const target=data.length?Z2.dateAt(data,1):new Date(Date.now()+28800000).toISOString().slice(0,10),p=fresh?.find(r=>r.target===target);
  el('super-meta').textContent=p?p.target+'｜雲端已保存'+(stale?'（保留上次同步）':''):target+'｜'+(fresh?'等待雲端建立正式預測':'等待雲端同步');
  el('super-balls').replaceChildren(...(p?.chosen||[]).map(ball));
+ const line=el('super-balls');
+ line.classList.toggle('rank-line',p?.ranked===true);
+ if(p?.ranked===true)Array.from(line.children).forEach((ball,i)=>ball.dataset.place=i+1);
+ else if(p)el('super-meta').textContent+='｜未存排名';
  el('super-car').replaceChildren();
  if(validCar(p?.car)){const group=document.createElement('span');group.className='zsummary-balls';group.append(ball(p.car.number));const t=document.createElement('span');t.textContent=p.car.play?'參加':'不參加';t.className=p.car.play?'super-play':'super-skip';el('super-car').append('坐車 ',group,t);}
  for(const [id,rows] of [['duel-old',old],['duel-new',fresh]]){const x=el(id),v=sum(rows);x.textContent=rows?signed(v):'—';x.style.color=v<0?'#b91c1c':v>0?'#17663a':'inherit';}
@@ -56,7 +60,9 @@ function renderHistory(){
  date.textContent=r.target.slice(5).replace('-','/');date.title=r.target;
  const group=document.createElement('div');group.className='z-ai-balls';
  for(const n of r.chosen){const b=ball(n);b.className='z-ai-num';if(r.actual?.includes(n)){b.classList.add('hit');b.setAttribute('aria-label',fmt(n)+' 命中');}group.append(b);}
- nums.append(group);hit.textContent=Number.isInteger(r.hits)?r.hits+'顆':'—';tr.append(date,nums,hit);
+ if(r.ranked===true){group.classList.add('rank-line');Array.from(group.children).forEach((ball,i)=>ball.dataset.place=i+1);}
+ else{const note=document.createElement('small');note.textContent='未存排名';note.style.cssText='display:block;font-size:11px;color:#72695e';nums.append(note);}
+ nums.append(group);window.drawUI?.attach(nums,r.target,r.actual);hit.textContent=Number.isInteger(r.hits)?r.hits+'顆':'—';tr.append(date,nums,hit);
  const detail=document.createElement('tr'),cell=document.createElement('td'),line=document.createElement('div'),car=document.createElement('span'),amount=document.createElement('strong');
  cell.colSpan=3;cell.className='z-score-detail';line.className='z-score-line';
  car.textContent=validCar(r.car)?'坐車 '+fmt(r.car.number)+'｜'+(!r.car.play?'不參加':!validNums(r.actual)?'待開獎':r.actual.includes(r.car.number)?'命中':'未中'):'坐車：無紀錄';
